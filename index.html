@@ -2012,7 +2012,12 @@ function initRoute(){const p=new URLSearchParams(location.search);if(p.get("veri
 addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(t&&t!=tab&&TABS.some(x=>x[0]==t)){tab=t;scr=null;render()}});
 ["click","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>last=Date.now()));
 setInterval(()=>{if(U&&Date.now()-last>(D.s.sto||30)*60e3){FB.logout()}},30000);
-window.addEventListener("fbready",()=>{FB.onAuth(onAuth);startPublic();initRoute();render()});
+// Fix: use a flag so fbready works even if fired before listener attaches
+window._fbReady=false;
+window._onFbReady=function(){if(window._fbReady)return;window._fbReady=true;FB.onAuth(onAuth);startPublic();initRoute();render();};
+window.addEventListener("fbready",window._onFbReady);
+// Safety: if FB module already fired before listener registered, check on next tick
+setTimeout(()=>{if(window.FB&&!window._fbReady){window._onFbReady();}},0);
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e;render()});
 function inst(){if(DP){DP.prompt();DP=null;render()}}
@@ -2041,7 +2046,10 @@ listen:(c,f,o)=>onSnapshot(qf(c,o),x=>f(x.docs.map(d=>({...unTs(d.data()),id:d.i
 listenDoc:(c,id,f)=>onSnapshot(doc(db,c,id),x=>f(x.exists()?{...unTs(x.data()),id:x.id}:null),e=>{console.warn(c,id,e.code);f(null)}),
 register2:async(e,p,data)=>{const a2=initializeApp(cfg,"r"+Date.now()),au=getAuth(a2),d2=getFirestore(a2);try{await createUserWithEmailAndPassword(au,e,p)}catch(x){if(x.code=="auth/email-already-in-use"){try{await signInWithEmailAndPassword(au,e,p)}catch(y){throw{message:"ഈ പേര് മുമ്പ് ഉപയോഗിച്ചതാണ്. വേറെ പേര് നൽകുക."}}const ex=await getDoc(doc(d2,"access",e)).catch(()=>null);if(ex&&ex.exists()){await signOut(au);throw{message:"ഈ പേരിൽ ഇതിനകം അക്കൗണ്ട് ഉണ്ട്. ലോഗിൻ ചെയ്യുക."}}}else throw x}
  try{await setDoc(doc(d2,"req",e),{...data,uid:au.currentUser.uid,sts:serverTimestamp()})}catch(x){await signOut(au);throw{message:x.code=="permission-denied"?"അപേക്ഷ നിലവിലുണ്ട് അല്ലെങ്കിൽ ക്ഷണം അസാധുവാണ്.":x.message}}await signOut(au)}};
-window.dispatchEvent(new Event("fbready"));
+// Signal that Firebase is ready – works whether listener attached or not
+window._fbModuleReady=true;
+if(typeof window._onFbReady==="function")window._onFbReady();
+else window.dispatchEvent(new Event("fbready"));
 </script>
 </body>
 </html>
