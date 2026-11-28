@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+secrets.*
+config.local.*
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Temp / scratch
+*.tmp
+*.bak
+*.log
