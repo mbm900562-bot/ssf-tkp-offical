@@ -2351,7 +2351,7 @@ home(){
         </div>
         <div class="hero-actions">
           <button class="p" onclick="go('about')">${ic("info")}ഞങ്ങളെക്കുറിച്ച് (About Us)</button>
-          <button class="ol" onclick="document.getElementById('obSection')?.scrollIntoView({behavior:'smooth'})||go('about')">${ic("users")}ഭാരവാഹികൾ (Leadership)</button>
+          <button class="ol" onclick="go('about')">${ic("users")}ഭാരവാഹികൾ (Leadership)</button>
         </div>
       </div>
       <div class="hero-identity" style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)">
@@ -2392,8 +2392,6 @@ home(){
       <span>വിദ്യാർത്ഥി യുവജന പ്രസ്ഥാനം · തൊടുകുത്തുപറമ്പ</span>
     </div>
   </section>
-
-  ${officeBearersHtml()}
   `;
 },
 
@@ -2413,7 +2411,8 @@ about(){
     <div class="qa-item" style="cursor:default"><span class="qi">${ic("info")}</span><div><b>വിദ്യാഭ്യാസം</b><span>ജ്ഞാനവും മൂല്യബോധവുമുള്ള തലമുറയെ വാർത്തെടുക്കൽ</span></div></div>
     <div class="qa-item" style="cursor:default"><span class="qi">${ic("users")}</span><div><b>സേവനം</b><span>സമൂഹത്തിന് താങ്ങും തണലുമാകുന്ന കാരുണ്യ പ്രവർത്തനങ്ങൾ</span></div></div>
     <div class="qa-item" style="cursor:default"><span class="qi">${ic("target")}</span><div><b>പുരോഗതി</b><span>ഐക്യത്തോടെയും അച്ചടക്കത്തോടെയും മുന്നോട്ട്</span></div></div>
-  </div>`;
+  </div>
+  ${officeBearersHtml()}`;
 },
 
 /* 3. PROGRAMS */
