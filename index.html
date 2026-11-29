@@ -1291,6 +1291,440 @@ td.num,th.num{text-align:right}
   }
 }
 
+/* ============ LATEST UPDATES EDITORIAL SECTION (Age of Union Style) ============ */
+.upd-sec{
+  margin:40px 0 32px;
+  position:relative;
+}
+.upd-sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:24px;
+  padding-bottom:14px;
+  border-bottom:2.5px solid var(--forest);
+  flex-wrap:wrap;
+}
+.upd-sec-head-l{
+  min-width:0;
+}
+.upd-sec-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--forest);
+  background:var(--em-soft);
+  padding:3px 12px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.upd-sec-head h2{
+  font-size:clamp(26px, 3.8vw, 38px);
+  font-weight:900;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  margin:0;
+  line-height:1.15;
+  text-transform:uppercase;
+}
+.upd-sec-head p{
+  margin:4px 0 0;
+  font-size:14.5px;
+  color:var(--mut);
+  font-weight:500;
+}
+.upd-sec-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.upd-cat-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:22px;
+  overflow-x:auto;
+  padding-bottom:4px;
+  scrollbar-width:none;
+}
+.upd-cat-bar::-webkit-scrollbar{display:none}
+.upd-cat-btn{
+  padding:7px 16px;
+  border-radius:99px;
+  font-size:13px;
+  font-weight:700;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+  flex:none;
+}
+.upd-cat-btn:hover{
+  border-color:var(--forest);
+  color:var(--forest);
+}
+.upd-cat-btn.on{
+  background:var(--forest);
+  color:#fff;
+  border-color:var(--forest);
+  box-shadow:0 3px 10px rgba(10,54,38,.18);
+}
+
+/* Editorial Split Grid */
+.upd-grid{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:32px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:var(--sh);
+}
+@media (max-width: 960px){
+  .upd-grid{grid-template-columns:1fr;gap:28px;padding:20px}
+}
+
+/* Featured Story (Left) */
+.upd-feat{
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.upd-feat:hover .upd-feat-img{
+  transform:scale(1.02);
+}
+.upd-feat-img-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:18px;
+  overflow:hidden;
+  background:#091e16;
+  border:1px solid var(--border);
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+}
+.upd-feat-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s var(--ease);
+}
+.upd-badge-feat{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:var(--forest);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 12px;
+  border-radius:99px;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.3);
+}
+.upd-new-tag{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:#ef4444;
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  padding:3px 10px;
+  border-radius:99px;
+  box-shadow:0 4px 12px rgba(239,68,68,.35);
+  animation:pulseTag 2s infinite;
+}
+@keyframes pulseTag{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.85;transform:scale(1.05)}
+}
+.upd-meta-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:18px 0 8px;
+  font-size:12.5px;
+}
+.upd-cat-label{
+  font-weight:700;
+  color:var(--forest);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.upd-date-label{
+  color:var(--mut);
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.upd-feat-title{
+  font-size:clamp(20px, 2.6vw, 26px);
+  font-weight:800;
+  line-height:1.25;
+  color:var(--ink);
+  margin:0 0 10px;
+}
+.upd-feat-title-en{
+  font-size:14px;
+  font-weight:600;
+  color:var(--mut);
+  margin-bottom:10px;
+  line-height:1.4;
+}
+.upd-feat-desc{
+  font-size:14px;
+  color:var(--ink-2);
+  line-height:1.6;
+  margin:0 0 16px;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.upd-read-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--forest);
+  margin-top:auto;
+}
+.upd-read-btn:hover{
+  text-decoration:underline;
+}
+
+/* Vertical Stack (Right Column) */
+.upd-stack{
+  display:flex;
+  flex-direction:column;
+  border-left:1px solid var(--border);
+  padding-left:32px;
+}
+@media (max-width: 960px){
+  .upd-stack{border-left:0;border-top:1px solid var(--border);padding-left:0;padding-top:24px}
+}
+.upd-stack-hdr{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.upd-stack-hdr b{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.upd-view-all-link{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--forest);
+  text-decoration:none;
+}
+.upd-view-all-link:hover{text-decoration:underline}
+.upd-list{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  flex:1;
+}
+.upd-item{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:transform .18s;
+}
+.upd-item:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+.upd-item:hover{
+  transform:translateX(3px);
+}
+.upd-item-thumb{
+  width:92px;
+  height:76px;
+  border-radius:12px;
+  overflow:hidden;
+  flex:none;
+  background:#091e16;
+  border:1px solid var(--border);
+}
+.upd-item-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.upd-item-body{
+  min-width:0;
+  flex:1;
+}
+.upd-item-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:11.5px;
+  margin-bottom:4px;
+}
+.upd-item-cat{
+  font-weight:700;
+  color:var(--forest);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.upd-item-date{
+  color:var(--mut);
+}
+.upd-new-pill{
+  font-size:9.5px;
+  font-weight:800;
+  background:#fee2e2;
+  color:#dc2626;
+  padding:1px 6px;
+  border-radius:99px;
+  border:1px solid #fca5a5;
+}
+.upd-item-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.35;
+  margin:0;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.upd-more-btn{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 18px;
+  border-radius:12px;
+  background:var(--em-soft);
+  color:var(--forest);
+  font-weight:700;
+  font-size:13.5px;
+  border:1px solid rgba(21,127,84,.2);
+  transition:all .2s;
+  text-decoration:none;
+}
+.upd-more-btn:hover{
+  background:var(--forest);
+  color:#fff;
+  transform:translateY(-1px);
+}
+
+/* Dedicated Updates Page Grid */
+.upd-page-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:22px;
+  margin-top:20px;
+}
+@media (max-width: 900px){
+  .upd-page-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}
+}
+@media (max-width: 600px){
+  .upd-page-grid{grid-template-columns:1fr;gap:16px}
+}
+.upd-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--sh);
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+}
+.upd-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(10,54,38,.09);
+  border-color:var(--em);
+}
+.upd-card-img-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  background:#091e16;
+  overflow:hidden;
+}
+.upd-card-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s var(--ease);
+}
+.upd-card:hover .upd-card-img{
+  transform:scale(1.04);
+}
+.upd-card-body{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.upd-card-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  margin-bottom:8px;
+}
+.upd-card-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.3;
+  margin:0 0 8px;
+}
+.upd-card-desc{
+  font-size:13px;
+  color:var(--mut);
+  line-height:1.55;
+  margin:0 0 14px;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1;
+}
+.upd-card-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--forest);
+  border-top:1px solid var(--border);
+  padding-top:10px;
+}
+
 /* Footer */
 .ft{
   margin:48px 0 0;background:var(--forest);color:rgba(255,255,255,.82);
@@ -1553,7 +1987,85 @@ td.num,th.num{text-align:right}
 
 <script>
 const K="ssf_unit_v1",$=s=>document.querySelector(s);
-const def=()=>({rc:[],req:[],g:[],ph:{},ev:[],md:[],mda:[],yr:[],yra:[],inv:[],bk:[],ac:[],m:[],tx:[],co:[],me:[],tk:[],nw:[],au:[],s:{name:"SSF THODUKUTHPARAMBA UNIT",sub:"Organization Digital Management System",color:"#0B4D35",target:0,obTitle:"UNIT LEADERSHIP",obSub:"The Leaders Guiding Our Unit",ob:[],ic:["സംഭാവന","മെമ്പർഷിപ്പ്","പ്രത്യേക കളക്ഷൻ","പ്രോഗ്രാം കളക്ഷൻ","കലണ്ടർ","മറ്റുള്ളവ"],ec:["സംഘടനാ ചെലവ്","മീറ്റിങ്","പ്രോഗ്രാം","യാത്ര","പ്രചാരണം","മറ്റുള്ളവ"]}});
+const DEFAULT_HOME_SECTIONS = [
+  { id: "hero", name: "ഹീറോ ബാനർ (Hero Banner)", title: "Hero Banner", enabled: true, ord: 1 },
+  { id: "centenary", name: "സമസ്ത സെന്റിനറി (Samastha Centenary)", title: "SAMASTHA CENTENARY", enabled: true, ord: 2 },
+  { id: "updates", name: "പുതിയ വാർത്തകൾ (Latest Updates)", title: "LATEST UPDATES", sub: "Stay Connected with SSF TKP", enabled: true, ord: 3, count: 4, cat: "all" },
+  { id: "about_intro", name: "സംഘടന സംഗ്രഹം (About SSF TKP)", title: "About SSF TKP", enabled: false, ord: 4 },
+  { id: "gallery_prev", name: "ഗാലറി ഹൈലൈറ്റ്സ് (Gallery Preview)", title: "Moments Gallery", enabled: false, ord: 5 },
+  { id: "upcoming_ev", name: "വരാനിരിക്കുന്ന പരിപാടികൾ (Upcoming Events)", title: "Upcoming Programs", enabled: false, ord: 6 },
+  { id: "leadership_prev", name: "യൂണിറ്റ് നേതൃത്വം (Unit Leadership)", title: "Unit Leadership", enabled: false, ord: 7 }
+];
+
+const DEFAULT_UPDATES = [
+  {
+    id: "upd_1",
+    title: "Samastha Centenary International Conference Scheduled for January 2027 at Wadi Haramain",
+    titleMl: "സമസ്ത നൂറാം വാർഷിക സെന്റിനറി കോൺഫറൻസ് 2027 ജനുവരിയിൽ മലപ്പുറം വാദി ഹറമൈനിൽ",
+    desc: "സമസ്ത കേരള ജംഇയ്യത്തുൽ ഉലമയുടെ നൂറാം വാർഷിക ആഘോഷങ്ങളുടെ ഭാഗമായുള്ള അന്താരാഷ്ട്ര സെന്റിനറി കോൺഫറൻസ് 2027 ജനുവരി 28, 29, 30, 31 തീയതികളിൽ മലപ്പുറം വാദി ഹറമൈനിൽ വെച്ച് വിപുലമായ പരിപാടികളോടെ നടക്കും.",
+    descEn: "The international centenary conference marking the 100th anniversary of Samastha Kerala Jam'iyyathul Ulama will be held from January 28 to 31, 2027 at Wadi Haramain, Malappuram with massive participation.",
+    cat: "Events",
+    date: "2026-11-25",
+    img: "samastha-centenary.jpg",
+    featured: true,
+    published: true,
+    ord: 1
+  },
+  {
+    id: "upd_2",
+    title: "Unit Leadership Conference and New Office Bearers Selection Successfully Completed",
+    titleMl: "യൂണിറ്റ് തല നേതൃസംഗമവും പുതിയ ഭാരവാഹി തെരഞ്ഞെടുപ്പും വിജയകരമായി പൂർത്തിയായി",
+    desc: "എസ്.എസ്.എഫ് തൊടുകുത്തുപറമ്പ യൂണിറ്റിന്റെ പുതിയ പ്രവർത്തന വർഷത്തെ നേതൃത്വത്തെ തെരഞ്ഞെടുത്തു. പ്രസിഡന്റായി മുഹമ്മദ് ഫവാസ് മുസ്ലിയാരെയും ജനറൽ സെക്രട്ടറിയായി ഹാഫിള് നസ്‌ൽ പി.യെയും എക്സിക്യൂട്ടീവ് സെക്രട്ടറിയായി യാസിർ അദനിയെയും തിരഞ്ഞെടുത്തു.",
+    descEn: "SSF Thodukuthparamba Unit selected its executive leadership for the new term. Muhammed Fawaz Musliyar as President, Hafiz Nasl P as General Secretary, and Yasir Adany as Executive Secretary.",
+    cat: "News",
+    date: "2026-11-20",
+    img: "leader1.jpg",
+    featured: false,
+    published: true,
+    ord: 2
+  },
+  {
+    id: "upd_3",
+    title: "Muthallim Meet: Study Camp Organized for Moral Values and Leadership Skills",
+    titleMl: "മുത്തഅല്ലിം സംഗമം: അറിവിന്റെ വാഹകർക്കായി പ്രത്യേക പഠന ക്യാമ്പ് സംഘടിപ്പിച്ചു",
+    desc: "വിദ്യാർത്ഥികളിൽ സന്മാർഗിക അവബോധവും സംഘടനാ നേതൃപാടവവും വളർത്തുന്നതിനായി എസ്.എസ്.എഫ് സംഘടിപ്പിച്ച മുത്തഅല്ലിം പഠന സംഗമം ശ്രദ്ധേയമായി. നിരവധി വിദ്യാർത്ഥികൾ പങ്കെടുത്തു.",
+    descEn: "Study camp organized for students to foster moral grounding, scholarly values and organizational leadership with wide participation.",
+    cat: "Events",
+    date: "2026-11-15",
+    img: "g2.jpg",
+    featured: false,
+    published: true,
+    ord: 3
+  },
+  {
+    id: "upd_4",
+    title: "Karunya Sparsham: Welfare Initiative and New Year Activity Calendar Released",
+    titleMl: "കാരുണ്യ സ്പർശം: സാന്ത്വന പദ്ധതിയും വാർഷിക പ്രവർത്തന കലണ്ടറും പ്രകാശനം ചെയ്തു",
+    desc: "യൂണിറ്റ് പരിധിയിലെ നിർധനർക്കുള്ള സാന്ത്വന സഹായ വിതരണവും ഈ വർഷത്തെ കർമ്മപദ്ധതി കലണ്ടറും ഔദ്യോഗികമായി പ്രകാശനം ചെയ്തു. സമൂഹ സേവനത്തിൽ യൂണിറ്റ് മുന്നിൽ.",
+    descEn: "Distribution of relief supplies and official unveiling of the annual community action calendar under the Karunya Sparsham initiative.",
+    cat: "Announcements",
+    date: "2026-11-10",
+    img: "g1.jpg",
+    featured: false,
+    published: true,
+    ord: 4
+  },
+  {
+    id: "upd_5",
+    title: "Moral Education Essential for the Future: Ideological Gathering Held",
+    titleMl: "ധാർമ്മിക വിദ്യാഭ്യാസം കാലഘട്ടത്തിന്റെ അനിവാര്യത: ആദർശ സമ്മേളനം നടന്നു",
+    desc: "വിദ്യാർത്ഥി സമൂഹത്തിൽ മൂല്യബോധം ഊട്ടിയുറപ്പിക്കാൻ സംഘടിപ്പിച്ച ആദർശ സമ്മേളനത്തിൽ പ്രമുഖ പണ്ഡിതരും സംഘടനാ നേതാക്കളും സംബന്ധിച്ചു.",
+    descEn: "Ideological conference emphasizing moral rectitude and progressive education with key community scholars and leaders.",
+    cat: "News",
+    date: "2026-11-02",
+    img: "g3.jpg",
+    featured: false,
+    published: true,
+    ord: 5
+  }
+];
+
+const def=()=>({rc:[],req:[],g:[],ph:{},ev:[],md:[],mda:[],yr:[],yra:[],inv:[],bk:[],ac:[],m:[],tx:[],co:[],me:[],tk:[],nw:[],au:[],s:{name:"SSF THODUKUTHPARAMBA UNIT",sub:"Organization Digital Management System",color:"#0B4D35",target:0,obTitle:"UNIT LEADERSHIP",obSub:"The Leaders Guiding Our Unit",ob:[],homeSections:DEFAULT_HOME_SECTIONS,updates:DEFAULT_UPDATES,ic:["സംഭാവന","മെമ്പർഷിപ്പ്","പ്രത്യേക കളക്ഷൻ","പ്രോഗ്രാം കളക്ഷൻ","കലണ്ടർ","മറ്റുള്ളവ"],ec:["സംഘടനാ ചെലവ്","മീറ്റിങ്","പ്രോഗ്രാം","യാത്ര","പ്രചാരണം","മറ്റുള്ളവ"]}});
 let D=def(),U=null,tab="home",FN={},last=Date.now(),RP=null,scr=null,LK=null,CN="",DP=null,UNS=[];
 let SB_COL=(()=>{try{return localStorage.getItem("ssf_sb_col")==="1"}catch(e){return false}})();
 let TX_FILT="all",TX_Q="",TX_TAB="income",TASK_FILT="all",LAST_KPI_SIG="";
@@ -1625,7 +2137,14 @@ const IP={
   pin:"M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
   play:"M8 5v14l11-7z",
   login:"M15 4h4v16h-4M10 8l4 4-4 4M14 12H4",
-  chev:"M15 6l-6 6 6 6"
+  chev:"M15 6l-6 6 6 6",
+  newspaper:"M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2zM8 7H5v5h3zm0 7H5v2h3zm11-7h-8v2h8zm0 5h-8v2h8zm0 4h-8v2h8z",
+  layout:"M4 4h16v16H4zM4 9h16M9 9v11",
+  plus:"M12 5v14M5 12h14",
+  arrowUp:"M12 19V5M5 12l7-7 7 7",
+  arrowDown:"M12 5v14M19 12l-7 7-7-7",
+  star:"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
+  search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35"
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${IP[n]||IP.doc}"/></svg>`;
 
@@ -1736,7 +2255,7 @@ const foot=()=>{
       </div>
       <div>
         <h4>വേഗത്തിൽ</h4>
-        <div class="ft-links">${["home","about","ups","past","gallery"].map(k=>`<a href="#${k}" onclick="go('${k}');return false">${TABS.find(t=>t[0]==k)[1]}</a>`).join("")}</div>
+        <div class="ft-links">${["home","about","updates","ups","past","gallery"].map(k=>`<a href="#${k}" onclick="go('${k}');return false">${TABS.find(t=>t[0]==k)[1]}</a>`).join("")}</div>
       </div>
       <div>
         <h4>വിവരങ്ങൾ</h4>
@@ -2380,13 +2899,98 @@ function samasthaCentenaryHtml(){
   </section>`;
 }
 
-/* ======================== ALL VIEWS ======================== */
-const V={
-/* 1. HOME */
-home(){
+/* ---- Dynamic Home Page Section Architecture & Latest Updates System ---- */
+function getHomeSections(){
+  const list = (D.s && Array.isArray(D.s.homeSections) && D.s.homeSections.length) ? D.s.homeSections : DEFAULT_HOME_SECTIONS;
+  const ids = new Set(list.map(s => s.id));
+  DEFAULT_HOME_SECTIONS.forEach(def => {
+    if(!ids.has(def.id)){
+      list.push({...def, enabled: false, ord: list.length + 1});
+    }
+  });
+  return list.slice().sort((a,b) => (a.ord||0) - (b.ord||0));
+}
+
+async function saveHomeSections(sections){
+  if(!adm())return;
+  if(!D.s)D.s={};
+  D.s.homeSections=sections;
+  const pj=pubOf(D.s);
+  await FB.set("cfg","pub",{id:"pub",...pj});
+  await FB.set("cfg","s",D.s);
+  aud("മാറ്റി","ഹോം പേജ് സെക്ഷനുകൾ",0,null,{count:sections.filter(s=>s.enabled).length});
+  render();
+  toast("ഹോം പേജ് സെക്ഷനുകൾ സേവ് ചെയ്തു");
+}
+
+function getUpdates(publishedOnly = true){
+  let list = (D.s && Array.isArray(D.s.updates) && D.s.updates.length) ? D.s.updates : DEFAULT_UPDATES;
+  if(publishedOnly){
+    list = list.filter(u => u.published !== false);
+  }
+  return list.slice().sort((a,b) => {
+    if(a.featured && !b.featured) return -1;
+    if(!a.featured && b.featured) return 1;
+    return String(b.date||"").localeCompare(String(a.date||""));
+  });
+}
+
+async function saveUpdates(updatesList){
+  if(!adm())return;
+  if(!D.s)D.s={};
+  D.s.updates=updatesList;
+  const pj=pubOf(D.s);
+  await FB.set("cfg","pub",{id:"pub",...pj});
+  await FB.set("cfg","s",D.s);
+  aud("മാറ്റി","വാർത്തകൾ",0,null,{count:updatesList.length});
+  render();
+  toast("വാർത്തകളുടെ വിവരങ്ങൾ സേവ് ചെയ്തു");
+}
+
+function isNew(d){
+  if(!d)return false;
+  const t=new Date(d).getTime(),now=Date.now();
+  return (now - t) < (14 * 24 * 60 * 60 * 1000) && (now >= t - 86400000);
+}
+
+function viewUpdate(id){
+  const all=getUpdates(false),item=all.find(x=>x.id==id);
+  if(!item)return;
+  openModal(`
+  <div class="panel-head">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="pill" style="background:var(--em-soft);color:var(--forest);font-weight:700">${E(item.cat||"News")}</span>
+      <span class="n">${fmtD(item.date)}</span>
+      ${isNew(item.date)?`<span class="pill" style="background:#fee2e2;color:#dc2626;font-weight:800">NEW</span>`:''}
+    </div>
+    <button class="s" onclick="closeModal()">✕</button>
+  </div>
+  ${item.img?`<div style="width:100%;max-height:380px;border-radius:14px;overflow:hidden;margin:12px 0;background:#091e16;border:1px solid var(--border)"><img src="${E(item.img)}" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>`:''}
+  <h2 style="font-size:22px;font-weight:800;color:var(--ink);line-height:1.3;margin:12px 0 6px">${E(item.titleMl||item.title)}</h2>
+  ${item.titleMl&&item.title!=item.titleMl?`<div style="font-size:14px;color:var(--mut);font-weight:600;margin-bottom:12px">${E(item.title)}</div>`:''}
+  <div style="font-size:14.5px;color:var(--ink-2);line-height:1.7;margin:14px 0;white-space:pre-line">${E(item.desc||item.descMl||"")}</div>
+  ${item.descEn&&item.descEn!=item.desc?`<div style="font-size:13.5px;color:var(--mut);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">${E(item.descEn)}</div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+    <button class="s" onclick="shareUpdate('${item.id}')">${ic("clip")}ഷെയർ ചെയ്യുക</button>
+    <button class="p" onclick="closeModal()">അടയ്ക്കുക</button>
+  </div>`);
+}
+
+function shareUpdate(id){
+  const u=getUpdates(false).find(x=>x.id==id);
+  if(!u)return;
+  const url=location.origin+"/#updates";
+  if(navigator.share){
+    navigator.share({title:u.titleMl||u.title, text:u.desc||"", url}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText((u.titleMl||u.title)+"\n\n"+url);
+    toast("വാർത്തയുടെ ലിങ്ക് കോപ്പി ചെയ്തു");
+  }
+}
+
+function heroBannerHtml(){
   const q=D.s||{};
-  return`
-  <section class="hero-ed">
+  return`<section class="hero-ed">
     <div class="hero-ed-l">
       <div>
         <div class="hero-badge"><i></i>${E(q.kicker||"SSF KERALA · THODUKUTHPARAMBA UNIT")}</div>
@@ -2414,13 +3018,14 @@ home(){
         <div><b>${E(q.name||"SSF TKP")}</b><span>${E(q.sub||"Organization Digital Management System")}</span></div>
       </div>
     </div>
-  </section>
+  </section>`;
+}
 
-  ${samasthaCentenaryHtml()}
-
-  <section class="about-ed" id="aboutSection">
+function aboutIntroHtml(s){
+  const q=D.s||{};
+  return`<section class="about-ed" id="aboutSection">
     <div>
-      <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">About SSF TKP</span>
+      <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">${E(s.title||"About SSF TKP")}</span>
       <h3>${E(q.name)}</h3>
       <p>${E(q.about||"A movement for social reform, education and community development, inspired by the values of Islam and the ideals of SSF.")}</p>
       <button onclick="go('about')" style="background:#fff;color:var(--forest);border:0;font-weight:700">കൂടുതൽ അറിയുക (Know More) →</button>
@@ -2435,8 +3040,494 @@ home(){
       <b>SSF TKP OFFICIAL</b>
       <span>വിദ്യാർത്ഥി യുവജന പ്രസ്ഥാനം · തൊടുകുത്തുപറമ്പ</span>
     </div>
-  </section>
-  `;
+  </section>`;
+}
+
+function galleryPreviewHtml(s){
+  const all = typeof gAll==="function"?gAll():[];
+  if(!all || !all.length) return "";
+  return `<section class="gal-preview-sec" style="margin:36px 0 28px">
+    <div class="sectl">
+      <div>
+        <span class="pill" style="background:var(--em-soft);color:var(--forest);font-weight:700">GALLERY</span>
+        <h2 style="margin:4px 0 0;font-size:26px;font-weight:800">${E(s.title||"Moments Gallery")}</h2>
+        <p style="margin:2px 0 0;font-size:13.5px;color:var(--mut)">${E(s.sub||"നിമിഷങ്ങളുടെ ഗാലറി")}</p>
+      </div>
+      <button class="p s" onclick="go('gallery')">എല്ലാ ഫോട്ടോകളും കാണുക →</button>
+    </div>
+    <div style="margin-top:16px">${galStageHtml(all.slice(0, 8))}</div>
+  </section>`;
+}
+
+function upcomingHomeHtml(s){
+  const l = typeof upEv==="function"?upEv().slice(0, 3):[];
+  if(!l.length) return "";
+  return `<section class="upcoming-preview-sec" style="margin:36px 0 28px">
+    <div class="sectl">
+      <div>
+        <span class="pill" style="background:var(--em-soft);color:var(--forest);font-weight:700">PROGRAMS</span>
+        <h2 style="margin:4px 0 0;font-size:26px;font-weight:800">${E(s.title||"Upcoming Programs")}</h2>
+        <p style="margin:2px 0 0;font-size:13.5px;color:var(--mut)">${E(s.sub||"വരാനിരിക്കുന്ന പരിപാടികൾ")}</p>
+      </div>
+      <button class="p s" onclick="go('ups')">എല്ലാ പരിപാടികളും →</button>
+    </div>
+    <div class="ev-grid" style="margin-top:16px">${l.map(e => evCard(e)).join("")}</div>
+  </section>`;
+}
+
+function latestUpdatesEditorialHtml(cfg){
+  const all=getUpdates(true);
+  const cat=window.HOME_UPD_CAT||cfg.cat||"all";
+  let filtered=cat=="all"?all:all.filter(x=>(x.cat||"").toLowerCase()==cat.toLowerCase());
+  if(!filtered.length)filtered=all;
+  
+  const feat = filtered.find(x=>x.featured) || filtered[0];
+  const others = filtered.filter(x=>x.id!==feat?.id).slice(0, Math.max(1, cfg.count || 4));
+  
+  const cats=[["all","All Updates"],["News","വാർത്തകൾ (News)"],["Events","പരിപാടികൾ (Events)"],["Announcements","അറിയിപ്പുകൾ (Notices)"]];
+
+  return`<section class="upd-sec" id="updatesSection">
+    <div class="upd-sec-head">
+      <div class="upd-sec-head-l">
+        <span class="upd-sec-kicker">UPDATES FEED • പുതിയ വിവരങ്ങൾ</span>
+        <h2>${E(cfg.title||"LATEST UPDATES")}</h2>
+        <p>${E(cfg.sub||"Stay Connected with SSF TKP")}</p>
+      </div>
+      <div class="upd-sec-actions">
+        ${adm()?`<button class="s" onclick="openHomeSectionsManager()">${ic("layout")}ഹോം സെക്ഷൻ മാനേജ്</button>`:""}
+        <button class="p s" onclick="go('updates')">എല്ലാ വാർത്തകളും കാണുക →</button>
+      </div>
+    </div>
+
+    <div class="upd-cat-bar">
+      ${cats.map(([k,l])=>`<button class="upd-cat-btn ${cat==k?'on':''}" onclick="window.HOME_UPD_CAT='${k}';render()">${l}</button>`).join("")}
+    </div>
+
+    ${feat?`
+    <div class="upd-grid">
+      <!-- Left: Featured Article (Editorial Hero) -->
+      <div class="upd-feat" onclick="viewUpdate('${feat.id}')">
+        <div class="upd-feat-img-wrap">
+          <img class="upd-feat-img" src="${E(feat.img||'logo.png')}" alt="${E(feat.title)}" loading="lazy">
+          <span class="upd-badge-feat">FEATURED • പ്രധാന വാർത്ത</span>
+          ${isNew(feat.date)?`<span class="upd-new-tag">NEW</span>`:''}
+        </div>
+        <div class="upd-meta-row">
+          <span class="upd-cat-label">${E(feat.cat||"News")}</span>
+          <span style="color:var(--border)">•</span>
+          <span class="upd-date-label">${ic("cal")} ${fmtD(feat.date)}</span>
+        </div>
+        <h3 class="upd-feat-title">${E(feat.titleMl||feat.title)}</h3>
+        ${feat.titleMl&&feat.title!=feat.titleMl?`<div class="upd-feat-title-en">${E(feat.title)}</div>`:''}
+        <p class="upd-feat-desc">${E(feat.desc||feat.descMl||"")}</p>
+        <div class="upd-read-btn">വായിക്കുക (Read Full Story) →</div>
+      </div>
+
+      <!-- Right: Stacked Feed (Latest 4 Updates) -->
+      <div class="upd-stack">
+        <div class="upd-stack-hdr">
+          <b>LATEST FEED (${others.length})</b>
+          <a href="#updates" onclick="go('updates');return false" class="upd-view-all-link">ALL UPDATES →</a>
+        </div>
+        <div class="upd-list">
+          ${others.map(item=>`
+            <div class="upd-item" onclick="viewUpdate('${item.id}')">
+              <div class="upd-item-thumb">
+                <img src="${E(item.img||'logo.png')}" alt="" loading="lazy">
+              </div>
+              <div class="upd-item-body">
+                <div class="upd-item-meta">
+                  <span class="upd-item-cat">${E(item.cat||"News")}</span>
+                  <span style="color:var(--border)">•</span>
+                  <span class="upd-item-date">${fmtD(item.date)}</span>
+                  ${isNew(item.date)?`<span class="upd-new-pill">NEW</span>`:''}
+                </div>
+                <h4 class="upd-item-title">${E(item.titleMl||item.title)}</h4>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <a href="#updates" onclick="go('updates');return false" class="upd-more-btn">
+          <span>എല്ലാ വാർത്തകളും കാണുക (View All Updates)</span>
+          <i>→</i>
+        </a>
+      </div>
+    </div>`:empty("വാർത്തകൾ ലഭ്യമല്ല","newspaper")}`;
+}
+
+function renderHomeSection(s){
+  if(!s||s.enabled===false)return"";
+  switch(s.id){
+    case "hero":
+      return heroBannerHtml();
+    case "centenary":
+      return samasthaCentenaryHtml();
+    case "updates":
+      return latestUpdatesEditorialHtml(s);
+    case "about_intro":
+      return aboutIntroHtml(s);
+    case "gallery_prev":
+      return galleryPreviewHtml(s);
+    case "upcoming_ev":
+      return upcomingHomeHtml(s);
+    case "leadership_prev":
+      return officeBearersHtml();
+    default:
+      return "";
+  }
+}
+
+/* ---- Home Sections Admin Management ---- */
+function openHomeSectionsManager(){
+  if(!adm())return;
+  const sections=getHomeSections();
+  openModal(`
+  <div class="panel-head">
+    <b>ഹോം പേജ് സെക്ഷൻ കൺട്രോൾ (Home Page Sections)</b>
+    <button class="s" onclick="closeModal()">✕</button>
+  </div>
+  <div class="n" style="margin-bottom:14px">
+    ഹോം പേജിൽ കാണിക്കേണ്ട സെക്ഷനുകൾ തിരഞ്ഞെടുക്കാനും, ക്രമം മാറ്റാനും, ആവശ്യമില്ലാത്തവ ഒഴിവാക്കാനും ഇവിടെ സാധിക്കും. സെക്ഷൻ ഒഴിവാക്കിയാലും ഉള്ളടക്കം പൂർണ്ണമായും സുരക്ഷിതമായിരിക്കും.
+  </div>
+
+  <div style="max-height:420px;overflow-y:auto;padding-right:4px">
+    ${sections.map((sec,idx)=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:10px">
+        <div style="min-width:0;flex:1">
+          <div style="display:flex;align-items:center;gap:8px">
+            <b>${E(sec.name||sec.title)}</b>
+            <span class="pill ${sec.enabled!==false?'':'x'}">${sec.enabled!==false?'Active on Home':'Hidden'}</span>
+          </div>
+          <div class="n" style="font-size:12px;margin-top:2px">ക്രമം (Order): ${sec.ord||(idx+1)} · ID: <code>${E(sec.id)}</code></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="s" onclick="moveHomeSec(${idx},-1)" ${idx===0?'disabled style="opacity:.4"':''}>↑</button>
+          <button class="s" onclick="moveHomeSec(${idx},1)" ${idx===sections.length-1?'disabled style="opacity:.4"':''}>↓</button>
+          <button class="s" onclick="toggleHomeSec('${E(sec.id)}')">${sec.enabled!==false?'ഹോമിൽ നിന്ന് മാറ്റുക':'ഹോമിൽ ചേർക്കുക'}</button>
+          <button class="s" onclick="editHomeSecModal('${E(sec.id)}')">എഡിറ്റ്</button>
+        </div>
+      </div>
+    `).join("")}
+  </div>
+
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <button class="s" onclick="restoreDefaultHomeSec()">ഡിഫോൾട്ട് ക്രമം പുനഃസ്ഥാപിക്കുക</button>
+    <div style="display:flex;gap:8px">
+      <button class="s" onclick="addHomeSecModal()">+ പുതിയ സെക്ഷൻ ചേർക്കുക</button>
+      <button class="p" onclick="closeModal();toast('ഹോം പേജ് സെക്ഷനുകൾ സജീവം')">പൂർത്തിയായി</button>
+    </div>
+  </div>`);
+}
+
+async function moveHomeSec(idx, dir){
+  const list=[...getHomeSections()];
+  const target=idx+dir;
+  if(target<0||target>=list.length)return;
+  const temp=list[idx];
+  list[idx]=list[target];
+  list[target]=temp;
+  list.forEach((s,i)=>{s.ord=i+1});
+  await saveHomeSections(list);
+  openHomeSectionsManager();
+}
+
+async function toggleHomeSec(id){
+  const list=getHomeSections().map(s=>{
+    if(s.id===id) return {...s, enabled: s.enabled===false};
+    return s;
+  });
+  await saveHomeSections(list);
+  openHomeSectionsManager();
+}
+
+function editHomeSecModal(id){
+  const sec=getHomeSections().find(s=>s.id===id);
+  if(!sec)return;
+  openModal(`
+  <div class="panel-head">
+    <b>സെക്ഷൻ വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക (${E(sec.name||sec.title)})</b>
+    <button class="s" onclick="openHomeSectionsManager()">✕</button>
+  </div>`+
+  F([
+    ["title","സെക്ഷൻ തലക്കെട്ട് (Heading)", "t", "r", sec.title||sec.name||""],
+    ["sub","ഉപശീർഷകം (Subtitle)", "t", null, sec.sub||""],
+    ["count","പ്രദർശിപ്പിക്കേണ്ട ഇനങ്ങളുടെ എണ്ണം (Count)", "n", null, sec.count||4],
+    ["enabled","സ്റ്റാറ്റസ്", "s", [["yes","ഹോം പേജിൽ കാണിക്കുക (Active)"],["no","ഹോമിൽ നിന്ന് മറയ്ക്കുക (Hidden)"]], sec.enabled!==false?"yes":"no"]
+  ],"സേവ് ചെയ്യുക", async v=>{
+    const list=getHomeSections().map(s=>{
+      if(s.id!==id)return s;
+      return {
+        ...s,
+        title: v.title.trim(),
+        sub: (v.sub||"").trim(),
+        count: +v.count || 4,
+        enabled: v.enabled==="yes"
+      };
+    });
+    await saveHomeSections(list);
+    openHomeSectionsManager();
+  })+`<button onclick="openHomeSectionsManager()" style="margin-top:8px">തിരികെ</button>`);
+}
+
+function addHomeSecModal(){
+  const templates=[
+    {id:"updates",name:"പുതിയ വാർത്തകൾ (Latest Updates)",title:"LATEST UPDATES",sub:"Stay Connected with SSF TKP"},
+    {id:"about_intro",name:"സംഘടന സംഗ്രഹം (About SSF TKP)",title:"About SSF TKP",sub:"Together for a Better Community"},
+    {id:"upcoming_ev",name:"വരാനിരിക്കുന്ന പരിപാടികൾ (Upcoming Events)",title:"Upcoming Programs",sub:"Join Our Programs"},
+    {id:"gallery_prev",name:"ഗാലറി ഹൈലൈറ്റ്സ് (Gallery Preview)",title:"Moments Gallery",sub:"Capturing Meaningful Moments"},
+    {id:"leadership_prev",name:"യൂണിറ്റ് നേതൃത്വം (Unit Leadership)",title:"Unit Leadership",sub:"The Leaders Guiding Our Unit"}
+  ];
+  openModal(`
+  <div class="panel-head">
+    <b>ഹോം പേജിലേക്ക് പുതിയ സെക്ഷൻ ചേർക്കുക</b>
+    <button class="s" onclick="openHomeSectionsManager()">✕</button>
+  </div>
+  <div class="n" style="margin-bottom:12px">താഴെ നൽകിയിട്ടുള്ള സെക്ഷൻ ടെംപ്ലേറ്റുകളിൽ നിന്ന് ആവശ്യമുള്ളത് തിരഞ്ഞെടുത്ത് ഹോം പേജിൽ ചേർക്കാം:</div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    ${templates.map(t=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">
+        <div><b>${E(t.name)}</b><div class="n">${E(t.sub)}</div></div>
+        <button class="p s" onclick="enableTemplateSec('${t.id}','${E(t.name)}','${E(t.title)}','${E(t.sub)}')">ചേർക്കുക</button>
+      </div>
+    `).join("")}
+  </div>
+  <div style="margin-top:16px;text-align:right">
+    <button onclick="openHomeSectionsManager()">തിരികെ</button>
+  </div>`);
+}
+
+async function enableTemplateSec(id, name, title, sub){
+  let list=[...getHomeSections()];
+  const existing=list.find(s=>s.id===id);
+  if(existing){
+    list=list.map(s=>s.id===id?{...s, enabled:true, ord:list.length+1}:s);
+  } else {
+    list.push({id, name, title, sub, enabled:true, ord:list.length+1});
+  }
+  await saveHomeSections(list);
+  openHomeSectionsManager();
+}
+
+async function restoreDefaultHomeSec(){
+  if(!confirm("ഹോം പേജ് സെക്ഷനുകൾ ഡിഫോൾട്ട് രീതിയിലേക്ക് മാറ്റണോ?"))return;
+  await saveHomeSections(DEFAULT_HOME_SECTIONS);
+  openHomeSectionsManager();
+}
+
+/* ---- Updates Admin Management ---- */
+function openUpdatesManager(){
+  if(!adm())return;
+  const list=getUpdates(false);
+  openModal(`
+  <div class="panel-head">
+    <b>വാർത്തകൾ & അപ്‌ഡേറ്റുകൾ മാനേജ് ചെയ്യുക (${list.length})</b>
+    <button class="s" onclick="closeModal()">✕</button>
+  </div>
+  <div class="n" style="margin-bottom:14px">
+    വെബ്സൈറ്റിലെ പുതിയ വാർത്തകൾ, അറിയിപ്പുകൾ, ഇവന്റുകൾ എന്നിവ ചേർക്കാനും തിരുത്താനും ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യാനും ഇവിടെ സാധിക്കും.
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <b>വാർത്തകളുടെ ലിസ്റ്റ്</b>
+    <button class="p s" onclick="addUpdateModal()">+ പുതിയ വാർത്ത ചേർക്കുക</button>
+  </div>
+  <div style="max-height:420px;overflow-y:auto;padding-right:4px">
+    ${list.map(u=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">
+          <div style="width:50px;height:42px;border-radius:8px;overflow:hidden;flex:none;background:#091e16;border:1px solid var(--border)">
+            <img src="${E(u.img||'logo.png')}" alt="" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <b>${E(u.titleMl||u.title)}</b>
+              ${u.featured?`<span class="pill" style="background:var(--forest);color:#fff">Featured</span>`:''}
+              <span class="pill ${u.published!==false?'':'x'}">${u.published!==false?'Published':'Draft'}</span>
+            </div>
+            <div class="n" style="font-size:12px">${E(u.cat||"News")} · ${fmtD(u.date)}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="s" onclick="editUpdateModal('${E(u.id)}')">എഡിറ്റ്</button>
+          <button class="s" onclick="togglePubUpdate('${E(u.id)}')">${u.published!==false?'ഹൈഡ്':'പബ്ലിഷ്'}</button>
+          <button class="s d" onclick="delUpdate('${E(u.id)}')">ഡിലീറ്റ്</button>
+        </div>
+      </div>
+    `).join("")}
+  </div>
+  <div style="margin-top:16px;text-align:right">
+    <button onclick="closeModal()">പൂർത്തിയായി</button>
+  </div>`);
+}
+
+function addUpdateModal(){
+  if(!adm())return;
+  const list=getUpdates(false);
+  openModal(`
+  <div class="panel-head">
+    <b>പുതിയ വാർത്ത ചേർക്കുക (New Update)</b>
+    <button class="s" onclick="openUpdatesManager()">✕</button>
+  </div>`+
+  F([
+    ["titleMl","മലയാളം തലക്കെട്ട് (Malayalam Title)","t","r"],
+    ["title","ഇംഗ്ലീഷ് തലക്കെട്ട് (English Title)","t","r"],
+    ["cat","വിഭാഗം (Category)","s",[["News","വാർത്തകൾ (News)"],["Events","പരിപാടികൾ (Events)"],["Announcements","അറിയിപ്പുകൾ (Announcements)"]],"News"],
+    ["date","തീയതി (Date)","d","r",today()],
+    ["desc","വിവരണം (Description)","ta","r"],
+    ["featured","പ്രധാന വാർത്ത (Featured on Home)","s",[["no","സാധാരണ വാർത്ത"],["yes","Featured (വലിയ ഫോട്ടോയോടെ മുന്നിൽ കാണിക്കുക)"]],"no"],
+    ["photo","വാർത്തയുടെ ഫോട്ടോ (Gallery / File)","f"]
+  ],"പ്രസിദ്ധീകരിക്കുക",async v=>{
+    let img="";
+    if(v.photo&&v.photo.size){
+      if(!/^image\//.test(v.photo.type)||v.photo.size>12e6)return alert("ചിത്രം മാത്രം (12MB വരെ)");
+      img=await shrink(v.photo,900,0.88,false);
+    }
+    const cur=[...list];
+    if(v.featured=="yes"){
+      cur.forEach(x=>{x.featured=false});
+    }
+    cur.unshift({
+      id:"upd_"+uid(),
+      titleMl:v.titleMl.trim(),
+      title:v.title.trim(),
+      cat:v.cat,
+      date:v.date,
+      desc:v.desc.trim(),
+      img:img||"logo.png",
+      featured:v.featured=="yes",
+      published:true,
+      ord:cur.length+1
+    });
+    await saveUpdates(cur);
+    openUpdatesManager();
+  })+`<button onclick="openUpdatesManager()" style="margin-top:8px">തിരികെ</button>`);
+}
+
+function editUpdateModal(id){
+  if(!adm())return;
+  const list=getUpdates(false),u=list.find(x=>x.id==id);
+  if(!u)return;
+  openModal(`
+  <div class="panel-head">
+    <b>വാർത്ത എഡിറ്റ് ചെയ്യുക</b>
+    <button class="s" onclick="openUpdatesManager()">✕</button>
+  </div>`+
+  (u.img?`<div style="text-align:center;margin-bottom:12px"><img src="${E(u.img)}" style="width:120px;height:75px;border-radius:8px;object-fit:cover;border:1px solid var(--border)" alt=""><div class="n" style="margin-top:4px">നിലവിലെ ചിത്രം</div></div>`:'')+
+  F([
+    ["titleMl","മലയാളം തലക്കെട്ട് (Malayalam Title)","t","r",u.titleMl||u.title],
+    ["title","ഇംഗ്ലീഷ് തലക്കെട്ട് (English Title)","t","r",u.title],
+    ["cat","വിഭാഗം (Category)","s",[["News","വാർത്തകൾ (News)"],["Events","പരിപാടികൾ (Events)"],["Announcements","അറിയിപ്പുകൾ (Announcements)"]],u.cat||"News"],
+    ["date","തീയതി (Date)","d","r",u.date||today()],
+    ["desc","വിവരണം (Description)","ta","r",u.desc||u.descMl||""],
+    ["featured","പ്രധാന വാർത്ത (Featured)","s",[["no","സാധാരണ വാർത്ത"],["yes","Featured (വലിയ ഫോട്ടോയോടെ)"]],u.featured?"yes":"no"],
+    ["published","സ്റ്റാറ്റസ്","s",[["yes","Published (പരസ്യപ്പെടുത്തുക)"],["no","Draft (മറച്ചുവെക്കുക)"]],u.published!==false?"yes":"no"],
+    ["photo","പുതിയ ഫോട്ടോ മാറ്റാൻ (Optional)","f"]
+  ],"സേവ് ചെയ്യുക",async v=>{
+    let img=u.img||"";
+    if(v.photo&&v.photo.size){
+      if(!/^image\//.test(v.photo.type)||v.photo.size>12e6)return alert("ചിത്രം മാത്രം (12MB വരെ)");
+      img=await shrink(v.photo,900,0.88,false);
+    }
+    const cur=list.map(x=>{
+      if(v.featured=="yes"&&x.id!=id)x.featured=false;
+      if(x.id!=id)return x;
+      return{
+        ...x,
+        titleMl:v.titleMl.trim(),
+        title:v.title.trim(),
+        cat:v.cat,
+        date:v.date,
+        desc:v.desc.trim(),
+        featured:v.featured=="yes",
+        published:v.published=="yes",
+        img
+      };
+    });
+    await saveUpdates(cur);
+    openUpdatesManager();
+  })+`<button onclick="openUpdatesManager()" style="margin-top:8px">തിരികെ</button>`);
+}
+
+async function togglePubUpdate(id){
+  const list=getUpdates(false).map(u=>{
+    if(u.id===id)return {...u, published:u.published===false};
+    return u;
+  });
+  await saveUpdates(list);
+  openUpdatesManager();
+}
+
+async function delUpdate(id){
+  const list=getUpdates(false),u=list.find(x=>x.id==id);
+  if(!u||!confirm(`"${u.titleMl||u.title}" എന്ന വാർത്ത പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണോ?`))return;
+  const cur=list.filter(x=>x.id!=id);
+  await saveUpdates(cur);
+  openUpdatesManager();
+}
+
+/* ======================== ALL VIEWS ======================== */
+const V={
+/* 1. HOME */
+home(){
+  const sections = getHomeSections().filter(s => s.enabled !== false).sort((a,b)=>(a.ord||0)-(b.ord||0));
+  return sections.map(s => renderHomeSection(s)).join("\n");
+},
+
+/* 2. DEDICATED LATEST UPDATES PAGE */
+updates(){
+  const all=getUpdates(true);
+  const q=(window.UPD_Q||"").toLowerCase().trim();
+  const cat=window.UPD_CAT||"all";
+  let list=all;
+  if(cat!="all")list=list.filter(x=>(x.cat||"").toLowerCase()==cat.toLowerCase());
+  if(q)list=list.filter(x=>(x.title||"").toLowerCase().includes(q)||(x.titleMl||"").toLowerCase().includes(q)||(x.desc||"").toLowerCase().includes(q));
+  
+  const cats=[["all","All Updates"],["News","വാർത്തകൾ (News)"],["Events","പരിപാടികൾ (Events)"],["Announcements","അറിയിപ്പുകൾ (Notices)"]];
+  
+  return`
+  <div class="sectl" style="margin-bottom:18px;flex-wrap:wrap;gap:12px">
+    <div>
+      <span class="pill" style="background:var(--em-soft);color:var(--forest);font-weight:700">NEWS & UPDATES</span>
+      <h2 style="font-size:28px;font-weight:900;color:var(--ink);margin:4px 0 0">പുതിയ വാർത്തകൾ & അപ്‌ഡേറ്റുകൾ</h2>
+      <p style="margin:2px 0 0;font-size:14px;color:var(--mut)">SSF തൊടുകുത്തുപറമ്പ യൂണിറ്റിന്റെ ഔദ്യോഗിക വാർത്തകളും പരിപാടികളും അറിയിപ്പുകളും</p>
+    </div>
+    ${adm()?`<button class="p" onclick="openUpdatesManager()">${ic("newspaper")}വാർത്തകൾ മാനേജ് ചെയ്യുക (Admin)</button>`:""}
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+    <div style="flex:1;min-width:220px;position:relative">
+      <input id="updQ" value="${E(window.UPD_Q||"")}" placeholder="വാർത്തകളിൽ തിരയുക (Search updates)..." oninput="window.UPD_Q=this.value;render()" style="width:100%;height:44px;padding:0 14px 0 38px;border-radius:12px;background:var(--surface);border:1px solid var(--border)">
+      <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none">${ic("search")}</span>
+    </div>
+    <div class="upd-cat-bar" style="margin-bottom:0">
+      ${cats.map(([k,l])=>`<button class="upd-cat-btn ${cat==k?'on':''}" onclick="window.HOME_UPD_CAT='${k}';render()">${l}</button>`).join("")}
+    </div>
+  </div>
+
+  ${list.length?`
+  <div class="upd-page-grid">
+    ${list.map(item=>`
+      <div class="upd-card" onclick="viewUpdate('${item.id}')">
+        <div class="upd-card-img-wrap">
+          <img class="upd-card-img" src="${E(item.img||'logo.png')}" alt="${E(item.title)}" loading="lazy">
+          ${item.featured?`<span class="upd-badge-feat">FEATURED</span>`:''}
+          ${isNew(item.date)?`<span class="upd-new-tag">NEW</span>`:''}
+        </div>
+        <div class="upd-card-body">
+          <div class="upd-card-meta">
+            <span class="upd-cat-label">${E(item.cat||"News")}</span>
+            <span style="color:var(--border)">•</span>
+            <span class="upd-date-label">${fmtD(item.date)}</span>
+          </div>
+          <h3 class="upd-card-title">${E(item.titleMl||item.title)}</h3>
+          <p class="upd-card-desc">${E(item.desc||item.descMl||"")}</p>
+          <div class="upd-card-foot">
+            <span>വിശദമായി വായിക്കുക →</span>
+            ${ic("doc")}
+          </div>
+        </div>
+      </div>
+    `).join("")}
+  </div>`:empty("വാർത്തകൾ ഒന്നും കണ്ടെത്തിയില്ല","newspaper")}`;
 },
 
 /* 2. ABOUT / ORGANIZATION DETAILS */
@@ -2499,6 +3590,20 @@ ov(){
       <div style="display:flex;gap:8px;flex-wrap:wrap">${qq.slice(0,4).map(([,k,i,l])=>`<button onclick="go('${k}')" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff">${ic(i)}${l}</button>`).join("")}</div>
     </div>
   </div>
+  ${adm()?`
+  <div class="panel" style="background:var(--surface);border:1.5px solid var(--forest);margin-bottom:16px">
+    <div class="sectl" style="flex-wrap:wrap;gap:12px">
+      <div>
+        <span class="pill" style="background:var(--em-soft);color:var(--forest);font-weight:700">WEBSITE CONTROL • അഡ്മിൻ പാനൽ</span>
+        <h3 style="margin:4px 0 0;font-size:18px">വെബ്സൈറ്റ് ഹോം പേജ് & വാർത്താ മാനേജ്മെന്റ്</h3>
+        <p style="margin:2px 0 0;font-size:13px;color:var(--mut)">ഹോം പേജിലെ സെക്ഷനുകൾ, ക്രമം, പുതിയ വാർത്തകൾ എന്നിവ പൂർണ്ണമായി നിയന്ത്രിക്കാം.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="p" onclick="openHomeSectionsManager()">${ic("layout")}ഹോം പേജ് സെക്ഷനുകൾ (Sections)</button>
+        <button class="ol" onclick="openUpdatesManager()">${ic("newspaper")}വാർത്തകൾ മാനേജ് ചെയ്യുക (Updates)</button>
+      </div>
+    </div>
+  </div>`:""}
   ${pend?`<div class="panel hl" style="border-left:4px solid var(--r)"><div class="sectl"><b>${pend} അപേക്ഷ അംഗീകാരം കാത്തിരിക്കുന്നു</b><button class="s p" onclick="go('perms')">പരിശോധിക്കുക →</button></div></div>`:""}
 
   <div class="kpi-grid">
@@ -3104,7 +4209,7 @@ setTimeout(()=>{if(SPL)spEnd(true)},5000);
 
 /* ---- Translation Dictionary ---- */
 const TR={"മ":"ML","ആകെ":"Total","ആര്":"Who","തരം":"Type","തുക":"Amount","നില":"Status","ഫയൽ":"File","ഫോൺ":"Phone","രേഖ":"record","വരെ":"to","ഹോം":"Home","അംഗം":"Member","ഇല്ല":"No","നിറം":"Colour","പച്ച":"Green","പദവി":"Designation","പേര്":"Name","മാസം":"Month","മുതൽ":"From","മെനു":"Menu","രീതി":"Method","വരവ്":"Income","വേണം":"required","വൈകി":"Late","വർഷം":"Year","ശേഷം":"After","ഷെയർ":"Share","സമയം":"Time","സെഷൻ":"Session","സേവ്":"Save","ഹാജർ":"Present","ഹെഡർ":"Header","അജണ്ട":"Agenda","അധികം":"extra","ഉണ്ട്":"Yes","എന്റെ":"My","ഒപ്പ്":"Signature","കാണുക":"View","കാരണം":"Reason","കാർഡ്":"Card","ക്ഷണം":"Invitation","ഗാലറി":"Gallery","ചുമതല":"Assigned to","ചെലവ്":"Expense","ഡാറ്റ":"Data","തീയതി":"Date","ദിവസം":"days","നമ്പർ":"Number","പ്രസി":"Pres","മീഡിയ":"Media","യാത്ര":"Travel","രസീത്":"Receipt","രേഖകൾ":"records","റദ്ദ്":"Void","ലോഗിൻ":"Login","വിവരം":"Details","വിശദം":"Detailed","സംഘടന":"Organisation","സജീവം":"Active","സാധുത":"Validity","സെക്ര":"Sec","സേവനം":"Service","സ്ഥലം":"Venue","അഡ്മിൻ":"Admin","അപേക്ഷ":"Request","അവസാനം":"End","ആർക്ക്":"To whom","ഇടപാട്":"Transaction","ഇമെയിൽ":"Email","എല്ലാം":"All","ഓപ്ഷണൽ":"Optional","കണക്ക്":"Accounts","കളക്ടർ":"Collector","കളക്ഷൻ":"Collection","ക്യാഷ്":"Cash","ചിത്രം":"Image","ചെക്ക്":"Cheque","ടാസ്ക്":"Task","തിരയുക":"Search","തിരികെ":"Back","തുടരണോ":"Continue?","നീക്കി":"Removed","ഫോട്ടോ":"Photo","ബാക്കി":"Balance","ബാങ്ക്":"Bank","ബാലൻസ്":"Balance","ഭാഗികം":"Partial","മാത്രം":"only","മാനേജ്":"Manage","മാറ്റി":"Changed","മുമ്പ്":"Before","മുൻഗണന":"Priority","റഫറൻസ്":"Reference","ലിങ്ക്":"Link","വിഭാഗം":"Category","വിലാസം":"Address","വിവരണം":"Description","വിഹിതം":"Share","വീഡിയോ":"Video","സംഭാവന":"Donation","സ്ഥാനം":"Position","സ്ഥിതി":"Status","സൗജന്യ":"Free","അംഗങ്ങൾ":"Members","അനുവാദം":"Excused","അമർത്തി":"press","ഈ കാർഡ്":"This card","എഡിറ്റ്":"Edit","ഒരേയൊരു":"only one","കാലയളവ്":"Period","കാലാവധി":"Expiry","കാർഡുകൾ":"Cards","കൈമാറുക":"Transfer","കൺസോളിൽ":"in the console","ചുവപ്പ്":"Red","ചേർത്തു":"Added","ഡൗൺലോഡ്":"Download","തുടക്കം":"Start","നിർജീവം":"Inactive","നീക്കുക":"Remove","നൽകിയത്":"Paid by","പകർത്തി":"Copied","പബ്ലിക്":"Public","പരമാവധി":"Maximum","പരിപാടി":"Event","പുതിയത്":"New","പുരോഗതി":"Progress","പുറത്ത്":"Logout","ഫിനാൻസ്":"Finance","ഭാരവാഹി":"Office bearer","മേൽഘടകം":"Upper body","ലക്ഷ്യം":"Target","വലിപ്പം":"Size","സ്വാഗതം":"Welcome","അപ്‌ലോഡ്":"Upload","ആകെ വരവ്":"Total income","ആരുമില്ല":"nobody","ഉപശീർഷകം":"Subtitle","എടുത്തത്":"Taken","കഴിഞ്ഞത്":"Completed","കാറ്റഗറി":"Category","കുറിപ്പ്":"Note","കൈമാറ്റം":"Transfer","ക്ഷണങ്ങൾ":"Invitations","ചേർക്കണം":"must be added","ചേർക്കുക":"Add","ചേർന്നത്":"Joined","ടാഗ്‌ലൈൻ":"Tagline","ഡിജിറ്റൽ":"Digital","ഡിലീറ്റ്":"Delete","തിരുത്തി":"Edited","തിരുത്ത്":"Edit","തീരുമാനം":"Decision","തുറന്നത്":"Opened","നിക്ഷേപം":"Deposit","നിർബന്ധം":"mandatory","പകർത്തുക":"Copy","പെൻഡിംഗ്":"Pending","പോസ്റ്റർ":"Poster","പ്രചാരണം":"Promotion","പ്രിന്റ്":"Print","ഫോട്ടോകൾ":"Photos","മാസ ഹാജർ":"Monthly attendance","മിനിറ്റ്":"minutes","മീറ്റിങ്":"Meeting","വായിച്ചു":"Read","വേഗത്തിൽ":"quickly","സാധുവല്ല":"is not valid","സാധുവാണ്":"is valid","ഹോം പേജ്":"Home page","അക്കൗണ്ട്":"Account","അടയ്ക്കുക":"Close","അറിയിപ്പ്":"Announcement","ആകെ ചെലവ്":"Total expense","ഉദ്ദേശ്യം":"Purpose","എല്ലാവരും":"everyone","ഓപ്പണിംഗ്":"Opening","കമ്മിറ്റി":"Committee","ഡാഷ്ബോർഡ്":"Dashboard","നിരസിച്ചു":"Rejected","ന് മാത്രം":"only for","നൽകേണ്ടത്":"To be paid","പരിപാടികൾ":"Programs","പരിമിതികൾ":"Limitations","പാസ്‌വേഡ്":"Password","പ്രവൃത്തി":"Action","പ്രോഗ്രാം":"Program","ഫോൺ നമ്പർ":"Phone number","ബാക്കപ്പ്":"Backup","മറ്റുള്ളവ":"Others","റദ്ദാക്കി":"Voided","റീസ്റ്റോർ":"Restore","സ്വകാര്യം":"Private","ഹോം ഗാലറി":"Home gallery","ൽ അയക്കുക":"send to","അടിയന്തിരം":"Urgent","ആകെ കളക്ഷൻ":"Total collection","ആകെ ക്യാഷ്":"Total cash","ഉണ്ടെങ്കിൽ":"if any","ഉപയോക്താവ്":"User","ഉപയോഗിച്ചു":"Used","ഒഴിവാക്കുക":"Skip","തലക്കെട്ട്":"Title","നിരസിക്കുക":"Reject","നൽകുന്നയാൾ":"Giver","പിൻവലിക്കൽ":"Withdrawal","പിൻവലിച്ചു":"Withdrawn","പുതിയ അംഗം":"New member","പ്രസിഡന്റ്":"President","മീഡിയ ഇല്ല":"No media","റദ്ദാക്കുക":"Void","വരവ്/ചെലവ്":"Income / Expense","വെബ്സൈറ്റ്":"Website","ശേഖരിച്ചത്":"Collected","സെക്രട്ടറി":"Secretary","ഹാജരായില്ല":"Absent","അംഗങ്ങളില്ല":"No members","അംഗീകരിച്ചു":"Approved","അനുമതികളോടെ":"with permissions","അറിയിപ്പുകൾ":"Announcements","അവസാന തീയതി":"Due date","ആരിൽ നിന്ന്":"From whom","ആരുടെ കൈവശം":"Held by","ഇല്ലാതാക്കി":"Deleted","ഉടൻ ഡൗൺലോഡ്":"Quick download","ഉപയോഗിക്കാൻ":"to use","കളക്ടർ-വൈസ്":"Collector-wise","കാരണം നൽകണം":"Reason required","തയ്യാറാക്കി":"Prepared","തീരുമാനങ്ങൾ":"Decisions","തുക ശരിയല്ല":"Amount is invalid","പിൻവലിക്കുക":"Withdraw","പുതിയ രസീത്":"New receipt","പൂർത്തിയായി":"Completed","ഫോട്ടോ ഷെയർ":"Share photo","ബന്ധപ്പെടുക":"Contact","രസീത് നമ്പർ":"Receipt number","റിപ്പോർട്ട്":"Report","വിഭാഗം/പേര്":"Category/Name","സജീവമാക്കുക":"Activate","സാമ്പത്തികം":"Financial","സൃഷ്ടിക്കുക":"Create","സെറ്റിംഗ്സ്":"Settings","സെഷൻ സുരക്ഷ":"Session security","സേവ് ചെയ്തു":"Saved","അംഗം എഡിറ്റ്":"Edit member","അംഗീകരിക്കുക":"Approve","അംഗീകരിച്ചാൽ":"Once approved","ആയി തുടങ്ങും":"will start as","ഇല്ലാതാക്കണോ":"Delete?","ഇല്ലാതാക്കുക":"Delete","ഉപയോക്താക്കൾ":"Users","എല്ലാം കാണുക":"View all","കാണാൻ മാത്രം":"View only","കൂടുതൽ കാണുക":"View more","ക്യാഷ് കൂടും":"Cash will increase","ക്യാഷ് കൈവശം":"Cash in hand","ക്യാഷ് ഹോൾഡർ":"Cash holder","ക്ഷണങ്ങളില്ല":"No invitations","ഗാലറി മുഴുവൻ":"Full gallery","ചേർന്ന തീയതി":"Joined on","തയ്യാറാക്കുക":"Prepare","തീയതി / സമയം":"Date / Time","ദിവസം മുമ്പ്":"days ago","നമ്പറിലേക്ക്":"to number","നമ്പർ / പേര്":"Number / Name","പരിശോധിക്കുക":"Verify","പഴയ ഫോട്ടോകൾ":"Old photos","പുതിയ കളക്ഷൻ":"New collection","പുതിയ വിഭാഗം":"New category","പൂർത്തിയായത്":"Completed","പ്രധാന വിവരം":"Key information","പ്രവേശിക്കുക":"Sign in","ഫണ്ട് ബാക്കി":"Fund balance","ഫണ്ട് ലെഡ്ജർ":"Fund ledger","ഫോട്ടോ ഗാലറി":"Photo gallery","ഫോട്ടോ നൽകുക":"Provide a photo","ഫോട്ടോകളില്ല":"No photos","മാനേജ്മെന്റ്":"Management","മീറ്റിങ്ങുകൾ":"Meetings","മെമ്പർഷിപ്പ്":"Membership","മേൽഘടകത്തിന്":"to the upper body","റഫറൻസ് നമ്പർ":"Reference number","ലിങ്ക് നൽകുക":"Provide a link","വരവ് / ചെലവ്":"Income / Expense","വഴി ചേർക്കാം":"can be added via","വിദ്യാഭ്യാസം":"Education","വിവരങ്ങളില്ല":"No details","വീഡിയോ ഗാലറി":"Video gallery","വീഡിയോകളില്ല":"No videos","സംഘടനാ ചെലവ്":"Organisation expense","സംഘടനാ വിവരം":"Organisation details","സത്യസന്ധമായി":"honestly","സ്വീകരിച്ചത്":"Received","ഹാജർ ചരിത്രം":"Attendance history","ഹാജർ സംഗ്രഹം":"Attendance summary","അംഗം തിരിച്ച്":"By member","അനുമതി മാറ്റി":"Permission changed","അനുമതികൾ വേണം":"permissions are required","അപേക്ഷ അയച്ചു":"Request sent","അയക്കാനായില്ല":"could not be sent","എല്ലാ ഇടപാടും":"All transactions","കളക്ഷൻ എൻട്രി":"Collection entry","കളക്ഷൻ/കളക്ടർ":"Collection/Collector","ക്യാഷ് കുറയും":"Cash will decrease","ക്യാഷ് ബാലൻസ്":"Cash balance","ചിത്രം മാത്രം":"Image only","തീയതി പ്രകാരം":"By date","തെറ്റായ വിവരം":"Incorrect information","നിർജീവമാക്കുക":"Deactivate","പരാജയപ്പെട്ടു":"Failed","പരിപാടികളില്ല":"No events","പുതിയ പരിപാടി":"New event","ബാങ്ക് ബാലൻസ്":"Bank balance","ഭാരവാഹി ലോഗിൻ":"Office bearer login","മാത്രമേ ഉള്ളൂ":"only","മേൽഘടക ബാധ്യത":"Upper body liability","മേൽഘടക വിഹിതം":"Upper body share","രേഖപ്പെടുത്തി":"Recorded","റിപ്പോർട്ടുകളില്ല":"No reports","വായിക്കാത്തത്":"Unread","വാർഷിക കണക്ക്":"Annual accounts","വീഡിയോ ലിങ്ക്":"Video link","അഡ്മിന് മാത്രം":"Admin only","എല്ലാവരും ഹാജർ":"Everyone present","ഓട്ടോ ലോഗൗട്ട്":"Auto logout","ഔദ്യോഗിക രസീത്":"Official receipt","കഴിഞ്ഞ പരിപാടി":"Past event","കാരണം നിർബന്ധം":"Reason is mandatory","ക്ഷണം സാധുവല്ല":"Invitation is not valid","ടാസ്ക് ചേർക്കൽ":"Add task","ഡിജിറ്റൽ രസീത്":"Digital receipt","ഡൗൺലോഡ് ചെയ്ത്":"after downloading","തയ്യാറാക്കിയത്":"Prepared","തിരഞ്ഞെടുക്കുക":"Select","നെ ബന്ധപ്പെടുക":"Contact","പബ്ലിക് ആക്കുക":"Make public","പുതിയ ഇടപാടുകൾ":"New transactions","പുതിയ ഫോട്ടോകൾ":"New photos","പുതിയ മീറ്റിങ്":"New meeting","പൊതു അറിയിപ്പ്":"General notice","ഫോട്ടോ ചേർത്തു":"Photo added","ഫോട്ടോ നീക്കണോ":"Remove photo?","മാസ വരവ്/ചെലവ്":"Monthly income/expense","മാസംതോറും വരവ്":"Income by month","രേഖപ്പെടുത്തണോ":"Record it?","രേഖപ്പെടുത്തുക":"Record","റൂൾസ് തടയുന്നു":"blocked by the rules","വിഭാഗം / ഫണ്ട്":"Category / Fund","വീഡിയോ ചേർത്തു":"Video added","വ്യക്തിഗത ഹാജർ":"Individual attendance","അംഗത്തെ ചേർത്തു":"Member added","അക്കൗണ്ട് ഇല്ലേ":"No account?","അടുത്ത മീറ്റിങ്":"Next meeting","അറിയിപ്പുകളില്ല":"No announcements","അറിയിപ്പ് നൽകുക":"Post announcement","അവസാന ബാക്കപ്പ്":"Last backup","ആപ്പ് ഇൻസ്റ്റാൾ":"Install app","ഇനി നൽകാനുള്ളത്":"Yet to be paid","എല്ലാം വായിച്ചു":"Mark all as read","ഓഡിറ്റ് ചരിത്രം":"Audit history","കളക്ഷൻ കണ്ടില്ല":"Collection not found","കാലാവധി കഴിഞ്ഞു":"Expired","ക്യാഷ് കൈമാറ്റം":"Cash transfer","ക്യാഷ് ലഭിച്ചത്":"Cash received from","നെ അംഗീകരിക്കണോ":"Approve this person?","ന് മാത്രം കാണാം":"visible only to","പരിപാടി എഡിറ്റ്":"Edit event","പരിപാടി ചേർത്തു":"Event added","പുതിയ അറിയിപ്പ്":"New announcement","പെൻഡിംഗ് ടാസ്ക്":"Pending tasks","പ്രത്യേക കളക്ഷൻ":"Special collection","ഫോട്ടോ / വീഡിയോ":"Photo / Video","ഫോട്ടോ അപ്‌ലോഡ്":"Upload photo","ബാങ്ക് നിക്ഷേപം":"Bank deposit","മാസ റിപ്പോർട്ട്":"Monthly report","രസീത് ഉണ്ടാക്കൽ":"Create receipt","രസീത്/ബിൽ നമ്പർ":"Receipt/Bill number","റീസെറ്റ് ലിങ്ക്":"Reset link","ലിങ്ക് പകർത്തുക":"Copy link","വിഭാഗം / കളക്ഷൻ":"Category / Collection","വിഭാഗം തിരിച്ച്":"By category","വീഡിയോ തുറക്കുക":"Open video","വർഷാവസാന ബാലൻസ്":"Year-end balance","ആകെ വരവ് / ചെലവ്":"Total income / expense","ഇടപാട് തിരുത്തുക":"Edit transaction","ഉപയോക്താക്കളില്ല":"No users","എല്ലാ ഇടപാടുകളും":"All transactions","ഓപ്പണിംഗ് ക്യാഷ്":"Opening cash","ഓപ്പണിംഗ് ബാലൻസ്":"Opening balance","കഴിഞ്ഞ പരിപാടികൾ":"Completed Programs","കാർഡ് നമ്പർ ഇല്ല":"No card number","ക്ഷണം ഉണ്ടാക്കുക":"Create invitation","ക്ഷണം റദ്ദാക്കണോ":"Cancel invitation?","ചെറിയ തലക്കെട്ട്":"Small heading","ഞങ്ങളെക്കുറിച്ച്":"About Us","ഡിലീറ്റ് ചെയ്യണോ":"Delete?","പരിപാടി ചേർക്കുക":"Add event","പരിപാടിയുടെ പേര്":"Event name","പാസ്‌വേഡ് മറന്നോ":"Forgot password?","പുതിയ ലിങ്കിനായി":"for a new link","പോസ്റ്റർ മാറ്റാൻ":"to change the poster","പ്രസിദ്ധീകരിച്ചു":"Published","പ്രോഗ്രാം കളക്ഷൻ":"Program collection","ബന്ധപ്പെടൽ വിവരം":"Contact details","ബാങ്ക് ഓപ്പണിംഗ്":"Bank opening","മീറ്റിങ് എഡിറ്റ്":"Edit meeting","മീറ്റിങ് ചരിത്രം":"Meeting history","മീറ്റിങ് ചേർത്തു":"Meeting added","മീറ്റിങ്ങുകളില്ല":"No meetings","മേൽഘടകം പെൻഡിംഗ്":"Upper body pending","രസീത് ഉണ്ടാക്കാൻ":"to create a receipt","രസീത് ഉണ്ടാക്കുക":"Create receipt","വരവ് റിപ്പോർട്ട്":"Income report","വരാനിരിക്കുന്നത്":"Upcoming","വെബ്സൈറ്റിലേക്ക്":"to the website","ശരിയായ തുക നൽകുക":"Enter a valid amount","ഹാജർ റിപ്പോർട്ട്":"Attendance report","അപേക്ഷ നിരസിക്കണോ":"Reject request?","അറിയിപ്പ് എഡിറ്റ്":"Edit announcement","ചെലവ് റിപ്പോർട്ട്":"Expense report","തിരുത്തൽ/ഡിലീറ്റ്":"Edit/Delete","നിങ്ങൾക്ക് ഇതുവരെ":"You have so far","പരിപാടികൾ ചേർക്കൽ":"Add events","പാസ്‌വേഡ് വീണ്ടും":"Password again","പുതിയ അറിയിപ്പുകൾ":"New announcements","പ്രധാന തലക്കെട്ട്":"Main heading","പ്രസിദ്ധീകരിക്കണം":"must be published","പ്രസിദ്ധീകരിക്കുക":"Publish","ഫോൺ നമ്പർ ശരിയല്ല":"Phone number is invalid","ബാക്കപ്പ് ചരിത്രം":"Backup history","ബാങ്ക് പിൻവലിക്കൽ":"Bank withdrawal","മീറ്റിങ് തിരിച്ച്":"By meeting","മീറ്റിങ് തീരുമാനം":"Meeting decision","മേൽഘടക പേയ്മെന്റ്":"Upper body payment","രജിസ്റ്റർ ചെയ്യുക":"Register","റിപ്പോർട്ടുകളില്ല":"No reports","വാർഷിക വരവ്/ചെലവ്":"Annual income/expense","വ്യക്തിഗത ചരിത്രം":"Individual history","സുരക്ഷാ ക്രമീകരണം":"Security settings","സ്വീകരിക്കുന്നയാൾ":"Recipient","അംഗങ്ങളിൽ ചേർക്കുക":"Add to members","അതിനാൽ രസീത് നമ്പർ":"therefore receipt number","ആയി രേഖപ്പെടുത്തണോ":"record as?","ഇനി അനുമതികൾ നൽകാം":"You can now grant permissions","ഉദ്ദേശ്യം/കുറിപ്പ്":"Purpose/Note","ഒരു ഫോട്ടോ പരമാവധി":"Maximum per photo","കഴിഞ്ഞ പരിപാടിക്ക്":"for a past event","ക്ഷണ ലിങ്ക് തയ്യാർ":"Invitation link ready","ടാസ്ക് റിപ്പോർട്ട്":"Task report","പ്രധാന അറിയിപ്പുകൾ":"Key announcements","പ്രസിദ്ധീകരണ തീയതി":"Publish date","ബാങ്ക് റിപ്പോർട്ട്":"Bank report","മെമ്പർഷിപ്പ് നമ്പർ":"Membership number","മേൽഘടകത്തിന് നൽകുക":"Pay to upper body","റൂൾസിൽ ഉറപ്പിച്ചത്":"enforced in the rules","വരവ് രേഖപ്പെടുത്തൽ":"Record income","വഴി വെരിഫൈ ചെയ്യാം":"can be verified via","വാർഷിക റിപ്പോർട്ട്":"Annual report","വീണ്ടും ശ്രമിക്കുക":"Please try again","സേവ് ചെയ്യാനായില്ല":"could not be saved","സ്കാൻ ചെയ്താൽ പേര്":"On scanning: name","ഹാജർ രേഖപ്പെടുത്തൽ":"Mark attendance","അംഗ രേഖ നിലനിൽക്കും":"The member record is kept","അടിയന്തിര അറിയിപ്പ്":"Emergency notice","അപ്‌ലോഡ് ചെയ്യുന്നു":"Uploading","ഈ വിഭാഗത്തിൽ ബാക്കി":"Remaining in this category","കീ ഉണ്ടാക്കി കോഡിലെ":"Create a key and put it in the code","ക്യാഷ് കൈവശമുള്ളയാൾ":"Cash holder","ക്യാഷ് സ്വീകരിച്ചത്":"Cash received by","ഗൂഗിൾ മാപ്പ് ലിങ്ക്":"Google Maps link","ചിത്രം വളരെ വലുതാണ്":"Image is too large","ചെലവ് രേഖപ്പെടുത്തൽ":"Record expense","താഴെ അനുമതികൾ നൽകാം":"You can grant permissions below","തിരുത്താനുള്ള കാരണം":"Reason for the edit","പാസ്‌വേഡുകൾ ഒന്നല്ല":"Passwords do not match","ഫയൽ വായിക്കാനായില്ല":"Could not read the file","ഭാരവാഹി രജിസ്ട്രേഷൻ":"Office bearer registration","മീറ്റിങ് തലക്കെട്ട്":"Meeting title","യഥാർത്ഥ ഇമെയിൽ വേണം":"A real email is required","ഹാജർ രേഖപ്പെടുത്തുക":"Record attendance","അനുമതികൾ സേവ് ചെയ്തു":"Permissions saved","ഉപയോക്താവിനെ നീക്കുക":"Remove user","ഒഴിച്ചിട്ടാൽ മാറില്ല":"Leave blank to keep unchanged","കളക്ഷൻ / കളക്ടർ-വൈസ്":"Collection / Collector-wise","കാറ്റഗറി റിപ്പോർട്ട്":"Category report","തിരുത്തലും ഡിലീറ്റും":"Edit and delete","പണം നൽകിയ ആളുടെ പേര്":"Name of the person who paid","പരിപാടി ഇല്ലാതാക്കണോ":"Delete this event?","പാസ്‌വേഡ് റീസെറ്റിന്":"For password reset","ബാക്കപ്പ് / റിക്കവറി":"Backup / Recovery","മീറ്റിങ് തീരുമാനങ്ങൾ":"Meeting decisions","മേൽഘടകത്തിന് നൽകിയത്":"Paid to upper body","രേഖ റീസ്റ്റോർ ചെയ്തു":"records restored","റദ്ദാക്കാനുള്ള കാരണം":"Reason for voiding","വെബ്സൈറ്റ് ക്രമീകരണം":"Website settings","സ്വീകരിച്ച കമ്മിറ്റി":"Committee received","അംഗം തിരിച്ച് സംഗ്രഹം":"Summary by member","അനുമതികൾ സേവ് ചെയ്യുക":"Save permissions","അപ്‌ലോഡ് ചെയ്ത ഫോട്ടോ":"Uploaded photo","ഏത് വിഭാഗത്തിൽ നിന്ന്":"From which category","ഐക്യത്തോടെ മുന്നോട്ട്":"Moving forward together","ക്യാഷ് ലഭിച്ചത്/കൈവശം":"Cash received/held","ക്യാഷ് ഹോൾഡർ ചേർക്കാൻ":"To add a cash holder","നിക്ഷേപം / പിൻവലിക്കൽ":"Deposit / Withdrawal","നിശ്ചിത ബാധ്യത ബാക്കി":"Fixed liability remaining","ന് പണമടച്ച പ്ലാൻ വേണം":"needs a paid plan","പുതിയ അറിയിപ്പുകളില്ല":"No new announcements","പേര് / സ്ഥാനം / നമ്പർ":"Name / Position / Number","പൊതു രജിസ്ട്രേഷൻ ഇല്ല":"No public registration","പ്രവർത്തന റിപ്പോർട്ട്":"Activity report","ഫോൺ നമ്പർ കാണിക്കില്ല":"Phone number is not shown","ബാക്കപ്പ് എടുക്കുന്നു":"Taking backup","ബാലൻസ് നെഗറ്റീവ് ആകും":"Balance will become negative","റിപ്പോർട്ട് തയ്യാറായി":"Report ready","വീഡിയോ ലിങ്ക് ചേർക്കൽ":"Add video link","സമീപകാല പ്രവർത്തനങ്ങൾ":"Recent activity","അംഗത്തെ തിരഞ്ഞെടുക്കുക":"Select a member","അപ്‌ലോഡ് പരാജയപ്പെട്ടു":"Upload failed","ആയി തിരിച്ച് കാണിക്കും":"will be shown separated as","ഈ ഉപയോക്താവിനെ നീക്കണോ":"Remove this user?","എല്ലാ സജീവ അംഗങ്ങളെയും":"All active members","ഓരോരുത്തരുടെയും ക്യാഷ്":"Each person's cash","റീസെറ്റ് ഇമെയിൽ അയച്ചു":"Reset email sent","വീഡിയോ ലിങ്ക് ചേർക്കുക":"Add video link","ശരിയായ ഫോൺ നമ്പർ നൽകുക":"Enter a valid phone number","സാമ്പത്തിക റിപ്പോർട്ട്":"Financial report","ചർച്ചകളും തീരുമാനങ്ങളും":"Discussions and decisions","പ്രസിദ്ധീകരിച്ചിട്ടില്ല":"Not published","സൗജന്യ രീതി ലിങ്കുകളാണ്":"The free method is links","ഈ അംഗത്തെ നീക്കം ചെയ്യണോ":"Remove this member?","ഈ എൻട്രിക്ക് അനുമതിയില്ല":"You do not have permission for this entry","ക്യാഷ് ബാലൻസ് മതിയാകില്ല":"Cash balance is insufficient","ക്യാഷ് ഹോൾഡർ റിപ്പോർട്ട്":"Cash holder report","പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക":"Set password","ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്തു":"Backup downloaded","ബാങ്ക് ബാലൻസ് മതിയാകില്ല":"Bank balance is insufficient","മാറ്റം അടുത്ത ലോഗിൻ മുതൽ":"Change applies from the next login","മൊത്തം സാമ്പത്തിക ബാലൻസ്":"Total financial balance","രസീത് സേവ് ചെയ്യാനായില്ല":"Could not save the receipt","വരാനിരിക്കുന്ന പരിപാടികൾ":"Upcoming Programs","സമൂഹത്തിന് താങ്ങും തണലും":"A support and shelter for society","ഇപ്പോൾ ബാക്കപ്പ് എടുക്കുക":"Take backup now","ഈ അക്കൗണ്ടിന് അനുമതിയില്ല":"This account has no permission","ഉപയോക്താക്കളും അനുമതികളും":"Users and permissions","കാണാൻ മാത്രം ആയി തുടങ്ങും":"will start as view only","കാർഡ് നമ്പർ നൽകിയിട്ടില്ല":"Card number not assigned","ഭാരവാഹി തിരിച്ചറിയൽ കാർഡ്":"Office bearer ID card","മീറ്റിങ് ചേർക്കൽ / മാറ്റൽ":"Add / change meeting","മീറ്റിങ് തിരിച്ചുള്ള ഹാജർ":"Attendance by meeting","യഥാർത്ഥ ഇമെയിൽ ഇല്ലാത്തവർ":"Those without a real email","രസീത് ഫോട്ടോ കൂടി അയക്കാൻ":"To also send the receipt photo","ഹാജർ രേഖപ്പെടുത്തൽ / കാണൽ":"Mark / view attendance","അംഗീകാരം കാത്തിരിക്കുന്നവർ":"Awaiting approval","അറിയിപ്പ് പ്രസിദ്ധീകരിക്കൽ":"Publish announcements","ഇനി ലോഗിൻ ചെയ്യാൻ കഴിയില്ല":"can no longer log in","എഡിറ്റ് / ഡിലീറ്റ് അധികാരം":"Edit / delete authority","ടൈംസ്റ്റാമ്പ് എന്നിവ റൂൾസ്":"timestamp are enforced by the rules","പുതിയ ഭാരവാഹിയെ ക്ഷണിക്കുക":"Invite a new office bearer","മേൽഘടക വിഹിതം നിശ്ചയിക്കുക":"Set upper body share","യൂണിറ്റിന്റെ പ്രവർത്തനങ്ങൾ":"Unit activities","ഇപ്പോൾ പരിപാടികളൊന്നും ഇല്ല":"There are no programs right now","പബ്ലിക് ആക്കുന്നത് നിർത്തുക":"Stop making public","പരിപാടികൾ വെബ്സൈറ്റിൽ സ്വയം":"Events appear on the website automatically","പേരിൽ ലോഗിൻ ചെയ്യുന്നവർക്ക്":"For those who log in by name","ഫോണിൽ ആപ്പ് ആയി ഉപയോഗിക്കാൻ":"To use as an app on your phone","രേഖപ്പെടുത്തിയ മീറ്റിങ്ങുകൾ":"Recorded meetings","വരവ് എൻട്രി ചേർത്തിട്ടുണ്ട്":"The income entry has been added","വരാനിരിക്കുന്ന മീറ്റിങ്ങുകൾ":"Upcoming meetings","സിസ്റ്റത്തിൽ ഒരേയൊരു അഡ്മിൻ":"Only one admin in the system","നൽകിയത് മൈനസായി കാണിക്കുന്നു":"Paid amounts are shown as negative","ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക":"Choose a backup file","രസീത് നമ്പർ ഉണ്ടാക്കാനായില്ല":"Could not generate a receipt number","അംഗീകരിച്ച ശേഷം ലോഗിൻ ചെയ്യാം":"You can log in after approval","അംഗീകരിച്ച ശേഷം ലോഗിൻ ചെയ്യുക":"Log in after approval","ഈ ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്യണോ":"Restore this backup?","പേരിൽ മാത്രം അക്കൗണ്ട് ഉള്ളവർ":"Those with an account by name only","പ്രാബല്യത്തിലുള്ള സംരക്ഷണങ്ങൾ":"Protections in force","മറ്റൊന്നും ഡിലീറ്റ് ചെയ്യില്ല":"Nothing else will be deleted","വിഭാഗം തിരിച്ച് മേൽഘടക വിഹിതം":"Upper body share by category","വിഭാഗം രേഖപ്പെടുത്തിയിട്ടില്ല":"Category not recorded","ആദ്യം റിപ്പോർട്ട് തയ്യാറാക്കുക":"Prepare the report first","ഇത് സാധുവായ ബാക്കപ്പ് ഫയൽ അല്ല":"This is not a valid backup file","കഴിഞ്ഞ പരിപാടികളുടെ വിവരം ഇല്ല":"No information on past events","ക്ഷണം ഇല്ലാതെ രജിസ്ട്രേഷൻ ഇല്ല":"No registration without an invitation","ജ്ഞാനവും മൂല്യബോധവുമുള്ള തലമുറ":"A generation of knowledge and values","ബന്ധപ്പെടാനുള്ള വിവരം / സോഷ്യൽ":"Contact details / Social","ഇതുവരെ ബാക്കപ്പ് എടുത്തിട്ടില്ല":"No backup has been taken yet","ഈ ബ്രൗസറിൽ ഫോട്ടോ ഷെയർ ലഭ്യമല്ല":"Photo sharing is not available in this browser","നേരത്തെ രേഖപ്പെടുത്തിയവ മാറില്ല":"Earlier records remain unchanged","ഭാരവാഹി രജിസ്ട്രേഷനായുള്ള ക്ഷണം":"Invitation for office bearer registration","ലെ റിപ്പോർട്ട് ഡിലീറ്റ് ചെയ്യണോ":"report — delete it?","വാർഷിക റിപ്പോർട്ട് തയ്യാറാക്കുക":"Prepare annual report","അംഗീകരിച്ച വാർഷിക സംഗ്രഹം മാത്രം":"Only the approved annual summary","അപേക്ഷ അംഗീകാരം കാത്തിരിക്കുന്നു":"Your request is awaiting approval","ഇമെയിൽ അല്ലെങ്കിൽ നിങ്ങളുടെ പേര്":"Email or your name","ക്യാഷ് / ബാങ്ക് / മേൽഘടകം എൻട്രി":"Cash / Bank / Upper body entry","വാർഷിക റിപ്പോർട്ട് പ്രസിദ്ധീകരണം":"Annual report publishing","പാസ്‌വേഡ് റീസെറ്റ് ഇമെയിൽ അയക്കുക":"Send password reset email","വെരിഫിക്കേഷൻ ഡാറ്റ സിങ്ക് ചെയ്യുക":"Sync verification data","സൗജന്യ പ്ലാനിൽ സെർവർ ഫങ്ഷനുകളില്ല":"No server functions on the free plan","ക്ലയന്റ് ചേർന്നാണ് ഉറപ്പാക്കുന്നത്":"is ensured together with the client","റദ്ദാക്കിയാൽ ബാലൻസ് നെഗറ്റീവ് ആകും":"Voiding would make the balance negative","ആഴ്ചതോറും ബാക്കപ്പ് എടുക്കാൻ ശുപാർശ":"Weekly backups are recommended","എല്ലാം വായിച്ചതായി അടയാളപ്പെടുത്തുക":"Mark all as read","ഓഡിറ്റ് ലോഗ് ചേർക്കാൻ മാത്രം കഴിയും":"The audit log can only be appended to","ന്റെ ഭാരവാഹിയെ തിരിച്ചറിയാനുള്ളതാണ്":"is for identifying an office bearer of","പഴയ വിവരം ഓഡിറ്റ് ലോഗിൽ സൂക്ഷിക്കും":"The old value is kept in the audit log","വിവരങ്ങൾ ശരിയാണോ എന്ന് പരിശോധിക്കുക":"Check that the details are correct","ഈ വീഡിയോ പുറത്തുള്ള ലിങ്കിൽ തുറക്കും":"This video opens at an external link","നിങ്ങൾക്ക് കാണാൻ മാത്രം അനുമതിയുണ്ട്":"You have view-only permission","പുതുക്കിയ വിവരം ഉടൻ പബ്ലിക്കിൽ കാണും":"The updated data will appear publicly right away","ഫയലിലുള്ള രേഖകൾ മാത്രമാണ് എഴുതുന്നത്":"Only the records in the file are written","ഫോണിൽ നിന്ന് നേരിട്ട് തിരഞ്ഞെടുക്കാം":"You can choose directly from the phone","റിപ്പോർട്ട് തയ്യാറാക്കുക / പുതുക്കുക":"Prepare / refresh report","വ്യക്തികളുടെ പേര് എന്നിവ ഉൾപ്പെടില്ല":"individual names are not included","ഇതിനകം ഉണ്ടാകാം അല്ലെങ്കിൽ അനുമതിയില്ല":"may already exist, or permission is missing","കാർഡ് വെരിഫിക്കേഷൻ ഡാറ്റ സിങ്ക് ചെയ്തു":"Card verification data synced","തിരുത്താനോ മായ്ക്കാനോ ആർക്കും കഴിയില്ല":"Nobody can edit or erase it","ഇമെയിൽ വഴി പാസ്‌വേഡ് റീസെറ്റ് സാധ്യമല്ല":"Password reset by email is not possible","നേരിട്ട് ഈ ഇമെയിലിലേക്ക് മാത്രം അയക്കും":"will be sent directly to this email only","വീഡിയോ ഫയൽ നേരിട്ട് സൂക്ഷിക്കാൻ പണമടച്ച":"To store video files directly, a paid","ഈ വർഷത്തെ റിപ്പോർട്ട് ഇപ്പോൾ പബ്ലിക് ആണ്":"This year's report is currently public","പ്രസിദ്ധീകരിച്ച വാർഷിക റിപ്പോർട്ടുകളില്ല":"No published annual reports","ക്ഷണിക്കുമ്പോൾ യഥാർത്ഥ ഇമെയിൽ നൽകാൻ പറയുക":"Ask for a real email when inviting","അയക്കുന്നയാളും സ്വീകരിക്കുന്നയാളും ഒന്നാണ്":"Sender and recipient are the same","ഇപ്പോൾ ഡിഫോൾട്ട് ഫോട്ടോകളാണ് കാണിക്കുന്നത്":"Default photos are being shown now","ഈ വ്യക്തി യൂണിറ്റിന്റെ അംഗീകൃത ഭാരവാഹിയാണ്":"This person is an authorised office bearer of the unit","പൊതുജനങ്ങൾക്ക് ഇടപാട് രേഖകൾ കാണാൻ കഴിയില്ല":"The public cannot see transaction records","അംഗീകരിച്ച ശേഷം മാത്രമേ ലോഗിൻ പ്രവർത്തിക്കൂ":"Login works only after approval","ബട്ടൺ രസീത് വിവരങ്ങൾ ആ നമ്പറിലേക്ക് അയക്കും":"The button sends the receipt details to that number","വാർഷിക കണക്കുകൾ എന്നിവ ഈ വെബ്സൈറ്റിൽ അറിയാം":"annual accounts can be found on this website","ഞങ്ങളുടെ പ്രവർത്തനങ്ങളെ പിന്തുണച്ചതിന് നന്ദി":"Thank you for supporting our activities","ഫയലിലെ രേഖകൾ നിലവിലുള്ളവയ്ക്ക് മുകളിൽ എഴുതും":"Records in the file will overwrite existing ones","ലെ റിപ്പോർട്ട് ഉടൻ പബ്ലിക്കിൽ നിന്ന് മാറ്റണോ":"report — remove from public immediately?","ഇവിടെ നൽകുന്നത് പബ്ലിക് വെബ്സൈറ്റിൽ കാണിക്കും":"What you enter here is shown on the public website","പ്രസിദ്ധീകരിച്ച ശേഷം മാത്രമേ പബ്ലിക്കായി കാണൂ":"Visible publicly only after publishing","ആഴ്ചയിലൊരിക്കൽ ഓർമ്മപ്പെടുത്തൽ ഇവിടെ കാണിക്കും":"A weekly reminder will be shown here","ഈ മീറ്റിങ്ങും അതിന്റെ ഹാജർ രേഖകളും ഇല്ലാതാക്കണോ":"Delete this meeting and its attendance records?","നിങ്ങൾക്ക് അനുമതിയുള്ള കാര്യങ്ങൾ മാത്രം ചേർക്കാം":"You can add only what you have permission for","പാസ്‌വേഡ് റീസെറ്റ് ലിങ്ക് അയക്കേണ്ട ഇമെയിൽ നൽകുക":"Enter the email to send the password reset link to","പ്ലാനിൽ ഓട്ടോമാറ്റിക് ഷെഡ്യൂൾ ബാക്കപ്പ് ലഭ്യമല്ല":"plan — automatic scheduled backup is not available","ഓരോ അനുമതിയും സെർവർ റൂൾസ് വീണ്ടും പരിശോധിക്കുന്നു":"Every permission is re-checked by the server rules","ഇടപാടുകളുടെ വിവരം നേരിട്ട് പബ്ലിക്കിന് കാണിക്കില്ല":"Raw transaction data is never shown to the public","ടിക്ക് ചെയ്ത അനുമതികൾ മാത്രമേ ഉപയോക്താവിന് ഉണ്ടാകൂ":"The user gets only the ticked permissions","ഹാക്ക്-പ്രൂഫ് എന്ന് ഒരു സിസ്റ്റത്തിനും പറയാനാവില്ല":"No system can claim to be hack-proof","ഈ ഐഡി കണ്ടെത്താനായില്ല അല്ലെങ്കിൽ റദ്ദാക്കപ്പെട്ടതാണ്":"This ID was not found or has been cancelled","ക്ഷണ ലിങ്ക് ഉള്ളവർക്ക് മാത്രമേ രജിസ്റ്റർ ചെയ്യാൻ കഴിയൂ":"Only those with an invitation link can register","നിങ്ങൾ അംഗീകരിക്കുന്നത് വരെ അക്കൗണ്ട് പ്രവർത്തിക്കില്ല":"The account will not work until you approve","നിശ്ചിത സമയം പ്രവർത്തനം ഇല്ലെങ്കിൽ സ്വയം ലോഗൗട്ട് ആകും":"Logs out automatically after a period of inactivity","ഓരോ വിഭാഗത്തിലെ വരവിന്റെ എത്ര ശതമാനം മേൽഘടകത്തിന് നൽകണം":"What percentage of each category's income goes to the upper body","നൽകുന്ന ക്ഷണ ലിങ്ക് വഴി മാത്രമേ രജിസ്റ്റർ ചെയ്യാൻ കഴിയൂ":"Registration is possible only through the invitation link provided","രസീത് ഉണ്ടാക്കിയാൽ വരവ് കണക്കിൽ ഓട്ടോമാറ്റിക്കായി ചേരും":"Creating a receipt automatically adds to the income accounts","ലെ റിപ്പോർട്ട് പബ്ലിക്കിൽ എല്ലാവർക്കും കാണാവുന്നതാക്കണോ":"report — make it visible to everyone publicly?","ഈ ക്ഷണ ലിങ്ക് കാലഹരണപ്പെട്ടതോ ഉപയോഗിച്ചതോ റദ്ദാക്കിയതോ ആണ്":"This invitation link is expired, used or cancelled","മറ്റാർക്കും ഈ അക്കൗണ്ട് റീസെറ്റ് ചെയ്യാനോ മാറ്റാനോ കഴിയില്ല":"Nobody else can reset or change this account","സാധുത മാത്രം കാണിക്കുന്ന പബ്ലിക് വെരിഫിക്കേഷൻ പേജ് തുറക്കും":"Opens a public verification page that shows validity only","ഈ ഇമെയിലിൽ അക്കൗണ്ട് ഉണ്ടെങ്കിൽ റീസെറ്റ് ലിങ്ക് അയച്ചിട്ടുണ്ട്":"If an account exists for this email, a reset link has been sent","അതിനാൽ ഇവിടെ നിന്ന് ഒരു ക്ലിക്കിൽ ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്യുക":"So download a backup file from here with one click","മറ്റാർക്കും ഈ അക്കൗണ്ട് മാറ്റാനോ നീക്കാനോ അഡ്മിൻ ആകാനോ കഴിയില്ല":"Nobody else can change, remove or become admin of this account","ഓരോ വിഭാഗത്തിൽ നിന്നും മേൽഘടകത്തിന് നൽകിയത് മൈനസായി കാണിക്കുന്നു":"Amounts paid to the upper body from each category are shown as negative","തുടരുന്നതിന് മുമ്പ് ഇപ്പോഴത്തെ ഡാറ്റയുടെ ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്യും":"Before continuing, a backup of the current data will be downloaded","സുതാര്യതയ്ക്കായി പ്രസിദ്ധീകരിച്ച വാർഷിക കണക്കുകൾ മാത്രം ഇവിടെ കാണാം":"For transparency, only published annual accounts are shown here","ഈ ലിങ്ക് തുറന്ന് വിവരങ്ങൾ സ്ഥിരീകരിച്ച് ഫോട്ടോ നൽകി അക്കൗണ്ട് ഉണ്ടാക്കുക":"Open this link, confirm your details, add a photo and create your account","സാമ്പത്തിക രേഖകളും രസീതുകളും ചേർക്കാൻ മാത്രം ഡെലിഗേറ്റഡ് ഉപയോക്താവിന് കഴിയും":"A delegated user can only add financial records and receipts","റീസ്റ്റോർ ചെയ്യുന്നതിന് മുമ്പ് നിലവിലെ ഡാറ്റയുടെ ബാക്കപ്പ് സ്വയം ഡൗൺലോഡ് ആകും":"A backup of the current data is downloaded automatically before restoring","ഇവിടെ തിരഞ്ഞെടുക്കുന്ന സംഗ്രഹം മാത്രം പ്രത്യേക പബ്ലിക് ഡോക്യുമെന്റായി സൂക്ഷിക്കും":"Only the summary chosen here is kept as a separate public document","കലണ്ടർ":"Calendar","ഓഡിറ്റ്":"Audit","രജിസ്റ്റർ":"Register","അറ്റ വരവ്":"Net income","സ്വീകരിച്ച":"Received","എന്റെ പേര്":"My name","ലിങ്കിനായി":"for the link","രജിസ്ട്രേഷൻ":"Registration","നിശ്ചിത വിഹിതം":"Fixed share","മേൽഘടകം ഉൾപ്പെടെ":"including upper body","എന്റെ പേര് / പദവി":"My name / designation","രസീതിൽ കാണിക്കേണ്ട":"to show on the receipt","ഇവിടെ നൽകുന്ന പേര് രസീത്":"The name entered here appears on the receipt","വിഭാഗം തിരിച്ചുള്ള ഗ്രാഫ്":"Category-wise graph","ഡാഷ്ബോർഡ് എന്നിവയിൽ കാണിക്കും":"audit and dashboard","സ്വീകരിച്ച കമ്മിറ്റി / വ്യക്തി":"Received by (committee / person)","ഇതുവരെ മേൽഘടകത്തിന് നൽകിയിട്ടില്ല":"Nothing paid to the upper body yet","യിൽ തുടരാൻ നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക":"— enter your details to continue","ഈ വിഭാഗത്തിൽ നിന്ന് മേൽഘടകത്തിന് നൽകിയത്":"Paid to the upper body from this category","നൽകുന്ന ക്ഷണ ലിങ്ക് വഴി മാത്രമേ സാധ്യമാകൂ":"is possible only through the invitation link given by","ഗാലറിയിൽ ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ ഇവിടെ ചലിക്കുന്ന രൂപത്തിൽ കാണാം":"Photos uploaded to the gallery will appear here in motion","ഇവന്റ് പോസ്റ്ററുകളും അറിവുകളും ഇവിടെ കാണാം":"Event posters and knowledge posts will appear here","ഇവന്റ് പോസ്റ്ററുകളും അറിവുകളും":"Event posters & knowledge","ഇവന്റ് പോസ്റ്റർ / അറിവുകൾ അപ്‌ലോഡ്":"Upload event poster / knowledge","ഹോം പേജിലെ സ്ലൈഡറിൽ (സ്വൈപ്പ് ചെയ്യാവുന്നത്) കാണിക്കും. ഫോണിന്റെ ഗാലറിയിൽ നിന്ന് നേരിട്ട് തിരഞ്ഞെടുക്കാം.":"Shown in the swipeable slider on the home page. Pick directly from your phone gallery.","അതിഥിയായി കാണുക →":"View as guest →","ഭാരവാഹികൾക്കുള്ള പ്രവേശനം":"Office-bearer access",
-"എന്റെ പ്രൊഫൈൽ":"My Profile","എന്റെ അനുമതികൾ":"My Permissions","എന്റെ പേര് / പദവി തിരുത്തുക":"Edit My Name / Designation","പാസ്‌വേഡ് റീസെറ്റ്":"Reset Password","പരിശോധിക്കുക":"Review","കൂടുതൽ അറിയുക":"Know More","സംഘടിപ്പിച്ച പരിപാടികൾ":"Programs Hosted","വാർഷിക കണക്കുകൾ":"Annual Reports","സജീവ അറിയിപ്പുകൾ":"Active Notices","എല്ലാ അറിയിപ്പുകളും":"All Announcements","എല്ലാ പരിപാടികളും":"All Programs","കഴിഞ്ഞ പരിപാടികൾ മുഴുവൻ":"All Past Events","നിമിഷങ്ങളുടെ ഗാലറി":"Moments Gallery","പ്രധാന വിഭാഗങ്ങൾ":"Quick Access","ക്യാഷ് + ബാങ്ക്":"Cash + Bank","സോഷ്യൽ ചാനലുകൾ":"Social Channels","കസ്റ്റം റിപ്പോർട്ട്":"Custom Report","പിൻവലിക്കുക":"Unpublish","സജീവം":"Active","നിർജീവം":"Inactive","സുതാര്യത":"Transparency","മീറ്റിങ് & ടാസ്ക് സംഗ്രഹം":"Meetings & Tasks Summary","എല്ലാ ഇടപാടും":"All Transactions","ലോഗൗട്ട് ചെയ്തു":"Signed out","ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നും ഇല്ല":"There are no upcoming programs right now"};
+"എന്റെ പ്രൊഫൈൽ":"My Profile","എന്റെ അനുമതികൾ":"My Permissions","വാർത്തകൾ":"Latest Updates","പുതിയ വാർത്തകൾ":"Latest Updates","എല്ലാ വാർത്തകളും":"All Updates","ഹോം പേജ് സെക്ഷനുകൾ":"Home Page Sections","വാർത്തകൾ മാനേജ് ചെയ്യുക":"Manage Updates","എന്റെ പേര് / പദവി തിരുത്തുക":"Edit My Name / Designation","പാസ്‌വേഡ് റീസെറ്റ്":"Reset Password","പരിശോധിക്കുക":"Review","കൂടുതൽ അറിയുക":"Know More","സംഘടിപ്പിച്ച പരിപാടികൾ":"Programs Hosted","വാർഷിക കണക്കുകൾ":"Annual Reports","സജീവ അറിയിപ്പുകൾ":"Active Notices","എല്ലാ അറിയിപ്പുകളും":"All Announcements","എല്ലാ പരിപാടികളും":"All Programs","കഴിഞ്ഞ പരിപാടികൾ മുഴുവൻ":"All Past Events","നിമിഷങ്ങളുടെ ഗാലറി":"Moments Gallery","പ്രധാന വിഭാഗങ്ങൾ":"Quick Access","ക്യാഷ് + ബാങ്ക്":"Cash + Bank","സോഷ്യൽ ചാനലുകൾ":"Social Channels","കസ്റ്റം റിപ്പോർട്ട്":"Custom Report","പിൻവലിക്കുക":"Unpublish","സജീവം":"Active","നിർജീവം":"Inactive","സുതാര്യത":"Transparency","മീറ്റിങ് & ടാസ്ക് സംഗ്രഹം":"Meetings & Tasks Summary","എല്ലാ ഇടപാടും":"All Transactions","ലോഗൗട്ട് ചെയ്തു":"Signed out","ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നും ഇല്ല":"There are no upcoming programs right now"};
 let LANG=(()=>{try{return localStorage.getItem("ssf_lang")||"ml"}catch(e){return"ml"}})();
 const mlRe=/[ഀ-ൿ‌‍]+(?:[  \-\/]+[ഀ-ൿ‌‍]+)*/g;
 const trs=s=>String(s).replace(mlRe,m=>TR[m]!==undefined?TR[m]:m),tr=s=>LANG=="en"?trs(s):s;
@@ -3122,6 +4227,7 @@ const vis=t=>VIS[t[3]]();
 const TABS=[
  ["home","ഹോം","home","","p","pub"],
  ["about","ഞങ്ങളെക്കുറിച്ച്","info","","p","pub"],
+ ["updates","വാർത്തകൾ","newspaper","","p","pub"],
  ["ups","വരാനിരിക്കുന്ന പരിപാടികൾ","cal","","p","pub"],
  ["past","കഴിഞ്ഞ പരിപാടികൾ","clock","","p","pub"],
  ["gallery","ഗാലറി","image","","p","pub"],
@@ -3157,7 +4263,7 @@ const TABS=[
 /* ---- Firestore Sync & Listeners (Preserved 100%) ---- */
 const COLS=["ac","m","tx","co","me","tk","nw","rc","ev"];let SNAP={},SS="",SPB="";
 const SW={ac:adm,m:adm,co:adm,tx:adm,rc:adm,me:()=>can("meetings")||can("attendance"),tk:()=>can("tasks"),nw:()=>can("announce"),ev:()=>can("events")};
-const pubOf=s=>{const o={};["name","sub","color","kicker","hero","tag","about","more","loc","phone","email","addr","wa","map","sl","obTitle","obSub","ob"].forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});return o};
+const pubOf=s=>{const o={};["name","sub","color","kicker","hero","tag","about","more","loc","phone","email","addr","wa","map","sl","obTitle","obSub","ob","homeSections","updates"].forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});return o};
 function sync(){if(!U||!window.FB)return;const now=Date.now();
  COLS.forEach(c=>{if(!SW[c]()||!LD[c])return;const p=SNAP[c]||{},cur={};(D[c]||[]).forEach((x,i)=>{if(!x._o&&!(x.id in p))x._o=now+i;const j=JSON.stringify(x);cur[x.id]=j;if(p[x.id]!==j)FB.set(cn(c),x.id,JSON.parse(j))});Object.keys(p).forEach(id=>{if(!(id in cur))FB.del(cn(c),id)});SNAP[c]=cur});
  if(adm()&&LD.cfg&&LD.pub){const j=JSON.stringify(D.s);if(j!==SS){SS=j;FB.set("cfg","s",JSON.parse(j))}const pj=JSON.stringify(pubOf(D.s));if(pj!==SPB){SPB=pj;FB.set("cfg","pub",{id:"pub",...JSON.parse(pj)})}}}
