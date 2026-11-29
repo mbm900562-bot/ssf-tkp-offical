@@ -1025,6 +1025,240 @@ td.num,th.num{text-align:right}
   flex:none;
 }
 
+/* ---- Samastha Centenary Special Highlight Section ---- */
+.cent-section{
+  position:relative;
+  margin:28px 0;
+  border-radius:24px;
+  background:linear-gradient(135deg, #051a12 0%, #0a3826 55%, #082a1d 100%);
+  color:#fff;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 44px rgba(6,35,24,.18);
+}
+.cent-wrap{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:36px;
+  padding:36px 40px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.cent-glow{
+  position:absolute;
+  right:-80px;
+  top:-80px;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(234,179,8,.18) 0%, rgba(21,127,84,.15) 45%, transparent 70%);
+  pointer-events:none;
+}
+.cent-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 14px;
+  border-radius:99px;
+  background:rgba(234,179,8,.15);
+  border:1px solid rgba(234,179,8,.38);
+  color:#fef08a;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.cent-badge i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#facc15;
+  display:inline-block;
+  box-shadow:0 0 8px #facc15;
+}
+.cent-title-ml{
+  font-size:clamp(22px, 3.2vw, 32px);
+  font-weight:800;
+  color:#fff;
+  line-height:1.25;
+  margin:0 0 6px;
+}
+.cent-title-en{
+  font-size:clamp(14px, 1.8vw, 17px);
+  font-weight:600;
+  color:#fef08a;
+  letter-spacing:.02em;
+  margin:0 0 16px;
+  line-height:1.35;
+}
+.cent-desc{
+  font-size:14px;
+  line-height:1.65;
+  color:rgba(255,255,255,.86);
+  margin-bottom:12px;
+}
+.cent-desc-en{
+  font-size:13px;
+  line-height:1.55;
+  color:rgba(255,255,255,.7);
+  margin-bottom:20px;
+}
+.cent-highlights{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px;
+  margin:18px 0 24px;
+}
+.cent-hl-item{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.cent-hl-item span.chi{
+  font-size:18px;
+  flex:none;
+}
+.cent-hl-item b{
+  display:block;
+  font-size:13px;
+  color:#fff;
+  line-height:1.2;
+}
+.cent-hl-item small{
+  display:block;
+  font-size:11px;
+  color:rgba(255,255,255,.65);
+  margin-top:2px;
+}
+.cent-conf-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:12px 18px;
+  flex-wrap:wrap;
+}
+.cent-conf-bar b{
+  font-size:14px;
+  color:#fff;
+  display:block;
+}
+.cent-conf-bar span{
+  font-size:12px;
+  color:#fef08a;
+}
+.cent-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#facc15;
+  color:#062318;
+  font-weight:700;
+  font-size:13px;
+  padding:8px 16px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  transition:all .2s;
+  text-decoration:none;
+}
+.cent-btn:hover{
+  background:#fde047;
+  transform:scale(1.03);
+}
+
+/* Poster Card Side */
+.cent-poster-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.cent-poster-card{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  background:#051a12;
+  border:2.5px solid rgba(250,204,21,.45);
+  box-shadow:0 16px 36px rgba(0,0,0,.45);
+  cursor:pointer;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  max-width:380px;
+  width:100%;
+}
+.cent-poster-card:hover{
+  transform:translateY(-6px) scale(1.01);
+  box-shadow:0 22px 50px rgba(0,0,0,.55), 0 0 24px rgba(250,204,21,.25);
+  border-color:#facc15;
+}
+.cent-poster-img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+}
+.cent-poster-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 65%, rgba(6,35,24,.92));
+  opacity:0;
+  transition:opacity .25s ease;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+}
+.cent-poster-card:hover .cent-poster-overlay{
+  opacity:1;
+}
+.cent-poster-overlay span{
+  background:rgba(255,255,255,.94);
+  color:#062318;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 14px;
+  border-radius:99px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+.cent-poster-hint{
+  margin-top:10px;
+  font-size:12px;
+  color:rgba(255,255,255,.7);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+@media (max-width: 959px){
+  .cent-wrap{
+    grid-template-columns:1fr;
+    padding:28px 20px;
+    gap:26px;
+  }
+  .cent-poster-wrap{
+    order:-1;
+  }
+  .cent-poster-card{
+    max-width:320px;
+  }
+  .cent-highlights{
+    grid-template-columns:1fr;
+  }
+}
+
 /* Footer */
 .ft{
   margin:48px 0 0;background:var(--forest);color:rgba(255,255,255,.82);
@@ -2024,6 +2258,80 @@ async function delOb(id){
   openObManager();
 }
 
+/* ---- Samastha Centenary Special Section ---- */
+function samasthaCentenaryHtml(){
+  return `<section class="cent-section" id="centenarySection">
+    <div class="cent-glow"></div>
+    <div class="cent-wrap">
+      <div class="cent-info">
+        <span class="cent-badge"><i></i>SAMASTHA CENTENARY 1926–2026</span>
+        <h2 class="cent-title-ml">ഒരു നൂറ്റാണ്ടിന്റെ അറിവും ആദർശവും സേവനവും</h2>
+        <h3 class="cent-title-en">A Century of Knowledge. A Future of Possibilities.</h3>
+        
+        <p class="cent-desc">
+          1926-ൽ തുടക്കം കുറിച്ച സമസ്ത കേരള ജംഇയ്യത്തുൽ ഉലമയുടെ ഒരു നൂറ്റാണ്ടിന്റെ വിജ്ഞാന, വിദ്യാഭ്യാസ, സാമൂഹിക സേവന പാരമ്പര്യത്തിന്റെ ശതാബ്ദി ആഘോഷം.
+        </p>
+        <p class="cent-desc-en">
+          Celebrating 100 years of scholarship, education, community service and moral guidance. A historic journey of knowledge, unity and service since 1926.
+        </p>
+
+        <div class="cent-highlights">
+          <div class="cent-hl-item">
+            <span class="chi">📜</span>
+            <div>
+              <b>100 Years of Legacy</b>
+              <small>1926 – 2026 ശതാബ്ദി പ്രഭ</small>
+            </div>
+          </div>
+          <div class="cent-hl-item">
+            <span class="chi">✨</span>
+            <div>
+              <b>Knowledge & Scholarship</b>
+              <small>അറിവും ആദർശ വിശുദ്ധിയും</small>
+            </div>
+          </div>
+          <div class="cent-hl-item">
+            <span class="chi">🌱</span>
+            <div>
+              <b>Education & Service</b>
+              <small>വിദ്യാഭ്യാസ-സാമൂഹിക മുന്നേറ്റം</small>
+            </div>
+          </div>
+          <div class="cent-hl-item">
+            <span class="chi">🤝</span>
+            <div>
+              <b>Unity & Guidance</b>
+              <small>ധാർമ്മിക ഐക്യ നേതൃത്വം</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="cent-conf-bar">
+          <div>
+            <b>സമസ്ത സെന്റിനറി കോൺഫറൻസ്</b>
+            <span>2027 ജനുവരി 28, 29, 30, 31 • വാദി ഹറമൈൻ, മലപ്പുറം</span>
+          </div>
+          <a class="cent-btn" href="https://samastha.org/samastha-centenary" target="_blank" rel="noopener">
+            ഔദ്യോഗിക വെബ്സൈറ്റ് ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="cent-poster-wrap">
+        <div class="cent-poster-card" onclick="openLightbox([{leg:'samastha-centenary.jpg', title:'Samastha Centenary (1926–2026)', cap:'സമസ്ത സെന്റിനറി കോൺഫറൻസ് • 2027 ജനുവരി 28, 29, 30, 31 • വാദി ഹറമൈൻ, മലപ്പുറം'}], 0)" role="button" tabindex="0" title="വലുതായി കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+          <img class="cent-poster-img" src="samastha-centenary.jpg" alt="Samastha Centenary 1926-2026 Special Poster" loading="lazy">
+          <div class="cent-poster-overlay">
+            <span>🔍 വലുതായി കാണുക (Click to Enlarge)</span>
+          </div>
+        </div>
+        <div class="cent-poster-hint">
+          <span>🔍 ക്ലിക്ക് ചെയ്താൽ ഫുൾസ്ക്രീൻ വ്യൂവറിൽ കാണാം</span>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ======================== ALL VIEWS ======================== */
 const V={
 /* 1. HOME */
@@ -2063,6 +2371,8 @@ home(){
       </div>
     </div>
   </section>
+
+  ${samasthaCentenaryHtml()}
 
   <section class="about-ed" id="aboutSection">
     <div>
