@@ -481,6 +481,367 @@ td.num,th.num{text-align:right}
 .mg .it .tg{position:absolute;top:8px;left:8px}
 .big{width:100%;border-radius:12px;display:block;max-height:72vh;object-fit:contain;background:#0f1713}
 
+/* ---- Professional Moments Gallery Showcase & Lightbox ---- */
+.gal-stage{
+  position:relative;
+  margin:18px 0 28px;
+  border-radius:22px;
+  overflow:hidden;
+  background:#06140e;
+  box-shadow:0 14px 40px rgba(10,54,38,.16);
+  border:1px solid rgba(255,255,255,.08);
+}
+.gal-stage-wrap{
+  position:relative;
+  width:100%;
+  height:min(520px, 68vh);
+  min-height:340px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  cursor:pointer;
+}
+.gal-stage-bg{
+  position:absolute;
+  inset:-30px;
+  background-size:cover;
+  background-position:center;
+  filter:blur(36px) brightness(.55) saturate(1.4);
+  transform:scale(1.1);
+  opacity:.75;
+  transition:background-image .45s ease, opacity .45s;
+  pointer-events:none;
+}
+.gal-stage-img{
+  position:relative;
+  z-index:2;
+  max-width:96%;
+  max-height:92%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+  filter:drop-shadow(0 10px 28px rgba(0,0,0,.55));
+  transition:opacity .3s ease, transform .35s var(--ease);
+}
+.gal-stage:hover .gal-stage-img{
+  transform:scale(1.02);
+}
+.gal-stage-info{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  z-index:3;
+  padding:50px 24px 20px;
+  background:linear-gradient(transparent, rgba(6,18,13,.82) 40%, rgba(6,18,13,.95));
+  color:#fff;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  pointer-events:none;
+}
+.gal-stage-info-l{min-width:0;flex:1}
+.gal-stage-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  background:rgba(21,127,84,.45);
+  border:1px solid rgba(255,255,255,.2);
+  padding:3px 12px;
+  border-radius:99px;
+  margin-bottom:8px;
+  font-weight:700;
+  color:#bbf7d0;
+}
+.gal-stage-title{
+  font-size:clamp(17px, 2.3vw, 24px);
+  font-weight:800;
+  color:#fff;
+  margin:0;
+  line-height:1.25;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.gal-stage-desc{
+  font-size:13.5px;
+  color:rgba(255,255,255,.85);
+  margin-top:6px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  line-height:1.45;
+}
+.gal-stage-nav{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+}
+.gal-nav-arrow{
+  pointer-events:auto;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:rgba(10,24,18,.65);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;
+  font-size:26px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .2s var(--ease);
+  backdrop-filter:blur(10px);
+  padding:0;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+.gal-nav-arrow:hover{
+  background:var(--forest);
+  border-color:rgba(255,255,255,.5);
+  transform:scale(1.1);
+}
+.gal-stage-hint{
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#fff;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  padding:7px 16px;
+  border-radius:99px;
+  backdrop-filter:blur(8px);
+  cursor:pointer;
+  flex:none;
+  transition:all .2s;
+}
+.gal-stage-hint:hover{background:rgba(255,255,255,.28);transform:scale(1.03)}
+
+/* Modern Responsive Photo Grid */
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:16px;
+  margin-top:16px;
+}
+@media (max-width: 1024px){
+  .gal-grid{grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
+}
+@media (max-width: 640px){
+  .gal-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
+}
+.gal-card{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:0 3px 12px rgba(10,38,28,.05);
+  cursor:pointer;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  display:flex;
+  flex-direction:column;
+}
+.gal-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 28px rgba(10,54,38,.12);
+  border-color:var(--em);
+}
+.gal-card-imgwrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--surface-2);
+}
+.gal-card-imgwrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s var(--ease);
+}
+.gal-card:hover .gal-card-imgwrap img{
+  transform:scale(1.06);
+}
+.gal-card-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 45%, rgba(10,24,18,.82));
+  opacity:0;
+  transition:opacity .3s ease;
+  display:flex;
+  align-items:flex-end;
+  padding:14px 12px;
+}
+.gal-card:hover .gal-card-overlay,
+.gal-card:focus .gal-card-overlay{
+  opacity:1;
+}
+.gal-card-overlay span{
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.gal-card-info{
+  padding:12px 14px;
+  background:var(--surface);
+  min-width:0;
+}
+.gal-card-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+}
+.gal-card-sub{
+  font-size:12px;
+  color:var(--mut);
+  margin-top:3px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+}
+
+/* Full-Screen Photography Lightbox */
+#galLightbox{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(4,14,10,.97);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  display:none;
+  flex-direction:column;
+  color:#fff;
+  user-select:none;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+#galLightbox.active{
+  display:flex;
+  opacity:1;
+}
+.glb-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(0,0,0,.45);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  z-index:10;
+  flex:none;
+}
+.glb-title{
+  font-size:15px;
+  font-weight:700;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.glb-counter{
+  font-size:13px;
+  color:rgba(255,255,255,.7);
+  font-weight:600;
+}
+.glb-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.glb-btn{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .2s;
+  padding:0;
+}
+.glb-btn:hover{background:var(--em);border-color:transparent}
+.glb-main{
+  position:relative;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  overflow:hidden;
+}
+.glb-img{
+  max-width:94vw;
+  max-height:82vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 12px 48px rgba(0,0,0,.7);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.glb-nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:rgba(10,38,28,.7);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;
+  font-size:32px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .2s;
+  z-index:5;
+  padding:0;
+}
+.glb-nav-btn:hover{background:var(--em);transform:translateY(-50%) scale(1.1)}
+.glb-nav-btn.prev{left:20px}
+.glb-nav-btn.next{right:20px}
+.glb-caption{
+  padding:12px 24px 16px;
+  background:rgba(0,0,0,.5);
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:14px;
+  color:rgba(255,255,255,.9);
+  text-align:center;
+  line-height:1.45;
+  max-height:80px;
+  overflow-y:auto;
+  flex:none;
+}
+@media (max-width: 640px){
+  .glb-nav-btn{width:42px;height:42px;font-size:26px}
+  .glb-nav-btn.prev{left:10px}
+  .glb-nav-btn.next{right:10px}
+  .glb-bar{padding:10px 14px}
+}
+
 /* Footer */
 .ft{
   margin:48px 0 0;background:var(--forest);color:rgba(255,255,255,.82);
@@ -723,6 +1084,22 @@ td.num,th.num{text-align:right}
 <nav id="bn" class="np"></nav>
 <div id="dr" class="dr np" onclick="if(event.target==this)menu()"><aside id="drb"></aside></div>
 <div id="md" class="np" onclick="if(event.target==this)closeModal()"></div>
+<div id="galLightbox" class="np" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+  <div class="glb-bar">
+    <div class="glb-counter" id="glbCounter">1 / 1</div>
+    <div class="glb-title" id="glbTitle">Moments Gallery</div>
+    <div class="glb-actions">
+      <button class="glb-btn" onclick="shareCurrentPhoto()" title="ഷെയർ">↗</button>
+      <button class="glb-btn" onclick="closeLightbox()" title="അടയ്ക്കുക">✕</button>
+    </div>
+  </div>
+  <div class="glb-main" id="glbMain">
+    <button class="glb-nav-btn prev" onclick="lbNav(-1,event)" aria-label="Previous">‹</button>
+    <img id="glbImg" class="glb-img" src="" alt="">
+    <button class="glb-nav-btn next" onclick="lbNav(1,event)" aria-label="Next">›</button>
+  </div>
+  <div class="glb-caption" id="glbCap"></div>
+</div>
 <div id="ts" role="status" aria-live="polite"></div>
 
 <script>
@@ -1078,8 +1455,190 @@ const evMedia=id=>{const p=mPhotos().filter(m=>m.event==id),v=mVideos().filter(m
 const evCard=(e,past)=>`<div class="evc">${e.poster?`<img class="poster" loading="lazy" src="${E(e.poster)}" alt="">`:`<div class="poster ph">${ic("cal")}</div>`}<div><div class="ev-date">${ic("cal").replace('class="i"','class="i" style="width:14px;height:14px"')} ${fmtD(e.date)} ${E(e.time||"")}</div><b>${E(e.title)}</b>${e.venue?`<div class="n" style="margin-top:3px">${E(e.venue)}</div>`:""}${e.desc?`<p>${E(e.desc)}</p>`:""}${past&&e.report?`<div class="rp"><b>പ്രവർത്തന റിപ്പോർട്ട്</b><br>${E(e.report)}</div>`:""}${past?evMedia(e.id):""}</div></div>`;
 const nwCard=a=>{const s=new Set(seen()),un=!s.has(a.id);return`<div class="nw ${a.urgent||a.kind=="emergency"?"u":""}"><div class="ni">${ic("bell")}</div><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${E(a.title)}</b>${a.kind&&a.kind!="general"?`<span class="pill ${a.kind=="emergency"?"x":"a"}">${KIND[a.kind]||""}</span>`:""}${un?'<span class="pill c">പുതിയത്</span>':""}</div><div class="n" style="margin:3px 0 6px">${fmtD(a.date)}${a.exp?" · "+fmtD(a.exp)+" വരെ":""}${a.by&&U?" · "+E(a.by):""}</div><div style="font-size:14px;color:var(--ink-2)">${E(a.body)}</div>${un?`<button class="s" style="margin-top:8px" onclick="readNw('${a.id}')">വായിച്ചു</button>`:""}</div></div>`};
 
-async function viewPhoto(id){openModal(`<div class="spin"></div>`);const d=await FB.get("mediafull",id).catch(()=>null),m=D.md.concat(D.mda||[]).find(x=>x.id==id);$("#md .mdb").innerHTML=`${d?`<img class="big" src="${E(d.data)}" alt="">`:`<img class="big" src="${E(m?m.th:"")}" alt="">`}${m&&(m.title||m.cap)?`<div style="margin:12px 0">${m.title?`<b style="font-size:17px">${E(m.title)}</b>`:""}${m.cap?`<div style="margin-top:6px;white-space:pre-wrap;color:var(--ink-2)">${E(m.cap)}</div>`:""}</div>`:""}<button onclick="closeModal()">അടയ്ക്കുക</button>`}
-function viewImg(src){openModal(`<img class="big" src="${E(src)}" alt=""><div style="margin-top:12px"><button onclick="closeModal()">അടയ്ക്കുക</button></div>`)}
+/* ---- High-Res Media Pipeline & Cache ---- */
+const FULL_IMG_CACHE={};
+async function getFullImgSrc(item){
+  if(!item)return"";
+  if(typeof item=="string")return item;
+  const m=item.m||(item.th||item.data?item:null);
+  if(!m)return item.leg||"";
+  const id=m.id;
+  if(id&&FULL_IMG_CACHE[id])return FULL_IMG_CACHE[id];
+  if(id){
+    try{
+      const d=await FB.get("mediafull",id);
+      if(d&&d.data){FULL_IMG_CACHE[id]=d.data;return d.data}
+    }catch(e){}
+  }
+  return m.th||m.leg||"";
+}
+
+/* ---- Full-Screen Photography Lightbox ---- */
+window.GLB_ITEMS=[];
+window.GLB_IDX=0;
+
+function openLightbox(items,idx){
+  if(!items||!items.length)return;
+  window.GLB_ITEMS=items;
+  window.GLB_IDX=Math.max(0,Math.min(idx||0,items.length-1));
+  const lb=document.getElementById("galLightbox");
+  if(!lb)return;
+  lb.classList.add("active");
+  document.body.style.overflow="hidden";
+  renderLightboxCurrent();
+}
+
+function closeLightbox(){
+  const lb=document.getElementById("galLightbox");
+  if(lb)lb.classList.remove("active");
+  document.body.style.overflow="";
+}
+
+async function renderLightboxCurrent(){
+  const item=GLB_ITEMS[GLB_IDX];if(!item)return;
+  const m=item.m||(item.th||item.data?item:null);
+  const src=m?m.th:(item.leg||item);
+  const title=(m&&m.title)||(item.title)||"SSF TKP Moments";
+  const cap=(m&&m.cap)||(item.cap)||"";
+  const imgEl=document.getElementById("glbImg"),titleEl=document.getElementById("glbTitle"),countEl=document.getElementById("glbCounter"),capEl=document.getElementById("glbCap");
+  if(countEl)countEl.textContent=`${GLB_IDX+1} / ${GLB_ITEMS.length}`;
+  if(titleEl)titleEl.textContent=title;
+  if(capEl){capEl.textContent=cap||title;capEl.style.display=(cap||title)?"block":"none"}
+  if(imgEl){imgEl.src=src;imgEl.alt=title}
+  if(m&&m.id){
+    const full=await getFullImgSrc(m);
+    if(full&&GLB_ITEMS[GLB_IDX]===item&&imgEl)imgEl.src=full;
+  }
+}
+
+function lbNav(dir,ev){
+  if(ev)ev.stopPropagation();
+  const n=GLB_ITEMS.length;if(!n)return;
+  GLB_IDX=(GLB_IDX+dir+n)%n;
+  renderLightboxCurrent();
+}
+
+async function shareCurrentPhoto(){
+  const item=GLB_ITEMS[GLB_IDX];if(!item)return;
+  const m=item.m||item,title=(m&&m.title)||"SSF TKP",text=(m&&m.cap)||title,url=location.href;
+  if(navigator.share){try{await navigator.share({title,text,url})}catch(e){}}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);toast("ലിങ്ക് കോപ്പി ചെയ്തു")}
+}
+
+let _glbEventsBound=false;
+function setupLightboxEvents(){
+  if(_glbEventsBound)return;
+  _glbEventsBound=true;
+  window.addEventListener("keydown",e=>{
+    const lb=document.getElementById("galLightbox");
+    if(!lb||!lb.classList.contains("active"))return;
+    if(e.key==="Escape")closeLightbox();
+    else if(e.key==="ArrowRight")lbNav(1);
+    else if(e.key==="ArrowLeft")lbNav(-1);
+  });
+  const lbMain=document.getElementById("glbMain");
+  if(lbMain){
+    let sx=0,sy=0,moved=false;
+    lbMain.addEventListener("touchstart",e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false}},{passive:true});
+    lbMain.addEventListener("touchmove",e=>{if(e.touches.length===1){const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))moved=true}},{passive:true});
+    lbMain.addEventListener("touchend",e=>{if(moved&&e.changedTouches.length===1){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)lbNav(dx<0?1:-1)}},{passive:true});
+  }
+}
+
+/* ---- Featured Photo Showcase (Stage) ---- */
+window.GAL_FEAT_ITEMS=[];
+window.GAL_FEAT_IDX=0;
+let _galAutoTimer=null;
+
+function galStageHtml(items){
+  if(!items||!items.length)return"";
+  window.GAL_FEAT_ITEMS=items;
+  if(window.GAL_FEAT_IDX>=items.length)window.GAL_FEAT_IDX=0;
+  const item=items[window.GAL_FEAT_IDX],m=item.m||item;
+  const src=m.th||m.leg||"",title=m.title||"SSF TKP Moments",cap=m.cap||"";
+  return`<div class="gal-stage" id="galStage">
+    <div class="gal-stage-wrap" onclick="openLightbox(window.GAL_FEAT_ITEMS, window.GAL_FEAT_IDX)">
+      <div class="gal-stage-bg" id="galStageBg" style="background-image:url('${E(src)}')"></div>
+      <img class="gal-stage-img" id="galStageImg" src="${E(src)}" alt="${E(title)}" loading="lazy">
+      <div class="gal-stage-info">
+        <div class="gal-stage-info-l">
+          <span class="gal-stage-badge">Moments • നിമിഷങ്ങൾ</span>
+          <h3 class="gal-stage-title" id="galStageTitle">${E(title)}</h3>
+          ${cap?`<div class="gal-stage-desc" id="galStageDesc">${E(cap)}</div>`:`<div class="gal-stage-desc" id="galStageDesc" style="display:none"></div>`}
+        </div>
+        <div class="gal-stage-hint"><span>പൂർണ്ണ രൂപത്തിൽ കാണുക 🔍</span></div>
+      </div>
+    </div>
+    ${items.length>1?`<div class="gal-stage-nav">
+      <button class="gal-nav-arrow" onclick="galFeatNav(-1,event)" aria-label="Previous">‹</button>
+      <button class="gal-nav-arrow" onclick="galFeatNav(1,event)" aria-label="Next">›</button>
+    </div>`:""}
+  </div>`;
+}
+
+async function updateFeaturedStage(){
+  const items=window.GAL_FEAT_ITEMS;if(!items||!items.length)return;
+  const item=items[window.GAL_FEAT_IDX];if(!item)return;
+  const m=item.m||item,src=m.th||m.leg||"",title=m.title||"SSF TKP Moments",cap=m.cap||"";
+  const bg=document.getElementById("galStageBg"),img=document.getElementById("galStageImg"),t=document.getElementById("galStageTitle"),d=document.getElementById("galStageDesc");
+  if(bg)bg.style.backgroundImage=`url('${src}')`;
+  if(t)t.textContent=title;
+  if(d){d.textContent=cap;d.style.display=cap?"-webkit-box":"none"}
+  if(img){img.style.opacity="0.7";img.src=src;img.alt=title;setTimeout(()=>{if(img)img.style.opacity="1"},150)}
+  if(m.id){
+    const full=await getFullImgSrc(m);
+    if(full&&window.GAL_FEAT_ITEMS[window.GAL_FEAT_IDX]===item){
+      if(img)img.src=full;
+      if(bg)bg.style.backgroundImage=`url('${full}')`;
+    }
+  }
+}
+
+function galFeatNav(dir,ev){
+  if(ev)ev.stopPropagation();
+  const n=(window.GAL_FEAT_ITEMS||[]).length;if(!n)return;
+  window.GAL_FEAT_IDX=(window.GAL_FEAT_IDX+dir+n)%n;
+  updateFeaturedStage();
+}
+
+function initFeaturedStage(){
+  setupLightboxEvents();
+  if(_galAutoTimer)clearInterval(_galAutoTimer);
+  _galAutoTimer=setInterval(()=>{
+    const st=document.getElementById("galStage"),lb=document.getElementById("galLightbox");
+    if(!st||(lb&&lb.classList.contains("active"))||document.hidden)return;
+    galFeatNav(1);
+  },4800);
+}
+
+/* ---- Modern Responsive Photo Grid ---- */
+function galGridHtml(items){
+  if(!items||!items.length)return empty("ഗാലറിയിൽ ഫോട്ടോകളൊന്നും ഇല്ല","image");
+  window._GRID_ITEMS=items;
+  return`<div class="gal-grid">
+    ${items.map((x,idx)=>{
+      const m=x.m||x,src=m.th||m.leg||"",title=m.title||(m.leg?"SSF TKP":"ചിത്രം"),cap=m.cap||(m.date?fmtD(m.date):"");
+      return`<div class="gal-card" onclick="openLightbox(window._GRID_ITEMS, ${idx})" role="button" tabindex="0">
+        <div class="gal-card-imgwrap">
+          <img loading="lazy" src="${E(src)}" alt="${E(title)}">
+          <div class="gal-card-overlay"><span>🔍 വലുതായി കാണുക</span></div>
+        </div>
+        <div class="gal-card-info">
+          <b class="gal-card-title">${E(title)}</b>
+          ${cap?`<span class="gal-card-sub">${E(cap)}</span>`:""}
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+async function viewPhoto(id){
+  const items=mPhotos().length?mPhotos().map(m=>({m})):(D.md||[]).map(m=>({m}));
+  const idx=items.findIndex(x=>(x.m&&x.m.id===id)||x.id===id);
+  if(idx>=0)openLightbox(items,idx);
+  else{const m=(D.md||[]).concat(D.mda||[]).find(x=>x.id===id);if(m)openLightbox([{m}],0)}
+}
+function viewImg(src){openLightbox([{leg:src,title:"SSF TKP"}],0)}
 function viewVideo(id){const m=D.md.concat(D.mda||[]).find(x=>x.id==id);if(!m)return;const y=ytId(m.url);openModal(`${y?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${y}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe></div>`:`<div class="n">ഈ വീഡിയോ പുറത്തുള്ള ലിങ്കിൽ തുറക്കും.</div>`}<div style="margin:10px 0"><b>${E(m.title||"")}</b></div><div class="rbt"><a href="${E(m.url)}" target="_blank" rel="noopener"><button class="p">വീഡിയോ തുറക്കുക</button></a><button onclick="closeModal()">അടയ്ക്കുക</button></div>`)}
 const gAll=()=>mPhotos().length?mPhotos().map(m=>({m})):DEFG.map(leg=>({leg}));
 const gItem=x=>x.leg?`<div class="it" onclick="viewImg('${E(x.leg)}')"><img loading="lazy" src="${E(x.leg)}" alt="SSF TKP"></div>`:medItem(x.m);
@@ -1177,9 +1736,9 @@ home(){
   ${rec.length?`${sec("Recent Activities","സമീപകാല പ്രവർത്തനങ്ങൾ")}<div class="timeline">${rec.map(e=>`<div class="tl-item">${evCard(e,1).replace(/^<div class="evc">/,'<div class="evc" style="border:0;padding:0;box-shadow:none">')}</div>`).join("")}</div><div style="text-align:center;margin-top:14px"><button class="ol" onclick="go('past')">കഴിഞ്ഞ പരിപാടികൾ മുഴുവൻ →</button></div>`:""}
 
   ${sec("Gallery","നിമിഷങ്ങളുടെ ഗാലറി")}
-  ${mPhotos().length?cfHtml("home",mPhotos().slice(0,12)):""}
-  <div class="mg" style="margin-top:14px">${gp.map(gItem).join("")}</div>
-  <div style="text-align:center;margin-top:14px"><button class="ol" onclick="go('gallery')">ഗാലറി മുഴുവൻ →</button></div>
+  ${galStageHtml(mPhotos().length?mPhotos():gAll())}
+  ${galGridHtml(gAll().slice(0,8))}
+  <div style="text-align:center;margin-top:20px"><button class="ol" onclick="go('gallery')">ഗാലറി മുഴുവൻ കാണുക →</button></div>
 
   ${sec("Quick Access","പ്രധാന വിഭാഗങ്ങൾ")}
   <div class="qa-dir">${tl.map(([k,l,i,d])=>`<div class="qa-item" onclick="go('${k}')"><span class="qi">${ic(i)}</span><div><b>${l}</b><span>${d}</span></div></div>`).join("")}</div>
@@ -1210,11 +1769,11 @@ ups(){const l=upEv();return l.length?`<div class="ev-grid">${l.map(e=>evCard(e))
 past(){const l=pastEv();return l.length?`<div class="timeline">${l.map(e=>`<div class="tl-item">${evCard(e,1).replace(/^<div class="evc">/,'<div class="evc" style="border:0;padding:0;box-shadow:none">')}</div>`).join("")}</div>`:empty("കഴിഞ്ഞ പരിപാടികളുടെ വിവരം ഇല്ല","clock")},
 
 /* 4. PUBLIC GALLERY */
-gallery(){const p=mPhotos(),v=mVideos();
-  return`${p.length?cfHtml("gal",p.slice(0,30)):""}
-  <div class="ed-sec" style="margin-top:24px"><div><div class="ed-kicker">Photos</div><h2>ഫോട്ടോ ഗാലറി</h2></div></div>
-  <div class="mg">${gAll().map(gItem).join("")}</div>
-  <div class="ed-sec"><div><div class="ed-kicker">Videos</div><h2>വീഡിയോ ഗാലറി</h2></div></div>
+gallery(){const p=mPhotos(),v=mVideos(),all=gAll();
+  return`${galStageHtml(all)}
+  <div class="ed-sec" style="margin-top:28px"><div><div class="ed-kicker">Photos</div><h2>ഫോട്ടോ ഗാലറി</h2></div></div>
+  ${galGridHtml(all)}
+  <div class="ed-sec" style="margin-top:28px"><div><div class="ed-kicker">Videos</div><h2>വീഡിയോ ഗാലറി</h2></div></div>
   ${v.length?`<div class="mg">${v.map(medItem).join("")}</div>`:empty("വീഡിയോകളില്ല","play")}`},
 
 /* 5. PUBLIC YEARLY ACCOUNTS */
@@ -1750,7 +2309,7 @@ function editEv(id){if(!can("events"))return;const e=D.ev.find(x=>x.id==id);if(!
 function delEv(id){if(!adm())return;const i=D.ev.findIndex(x=>x.id==id);if(i<0||!confirm("പരിപാടി ഇല്ലാതാക്കണോ?"))return;aud("ഇല്ലാതാക്കി","പരിപാടി",id,{title:D.ev[i].title},null);D.ev.splice(i,1);render()}
 async function upPhotos(f){if(!can("photos"))return;const files=[...f.f.files].slice(0,10);if(!files.length)return;let n=0;toast("അപ്‌ലോഡ് ചെയ്യുന്നു…");
  for(const file of files){if(!/^image\//.test(file.type)||file.size>12e6){alert((file.name||"ഫയൽ")+": ചിത്രം മാത്രം, 12MB വരെ");continue}
-  try{const th=await shrink(file,360,.7);let full=await shrink(file,1100,.72);if(full.length>800000)full=await shrink(file,800,.6);const id="M"+uid();
+  try{const th=await shrink(file,720,.8);let full=await shrink(file,1600,.85);if(full.length>800000)full=await shrink(file,1200,.75);const id="M"+uid();
    const ok=await FB.create("media",id,{id,type:"photo",title:f.t.value.trim(),cap:(f.cap?f.cap.value.trim():""),th,event:f.ev.value,published:adm(),by:U.name,uid:U.uid,date:today(),_o:Date.now()},{silent:1});if(ok&&await FB.create("mediafull",id,{id,data:full},{silent:1}))n++;else if(ok)FB.del("media",id)}catch(e){alert("അപ്‌ലോഡ് പരാജയപ്പെട്ടു")}}
  if(n){aud("ചേർത്തു","ഫോട്ടോ",n+" ഫോട്ടോ");toast(n+" ഫോട്ടോ ചേർത്തു"+(adm()?"":" – Main Admin പ്രസിദ്ധീകരിക്കണം"))}f.reset()}
 async function upPoster(f){if(!can("photos"))return;const files=[...f.f.files].slice(0,10);if(!files.length)return;let n=0;toast("അപ്‌ലോഡ് ചെയ്യുന്നു…");
@@ -2010,6 +2569,7 @@ function render0(){
 
   if(tab=="ids"&&U&&!adm()&&U.card&&$("#cvm"))drawCard($("#cvm"),U);
   applyLang();
+  if(window.initFeaturedStage)initFeaturedStage();
   if(window.cfInit)cfInit();
   animateKpis();
 }
