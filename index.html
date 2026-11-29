@@ -3219,9 +3219,10 @@ function render0(){
   $("#hdrPage").innerHTML=`<span class="crumb">${t[4]=="p"?"വെബ്സൈറ്റ്":"മാനേജ്മെന്റ്"}</span><h2>${t[1]}</h2>`;
 
   const pubT=t[4]=="p",load=pubT&&!LD.pub&&!LD.nw;
+  const showFoot=(tab=="home"||tab=="contact")&&!load;
   $("#app").innerHTML=`<datalist id="hl">${holders().map(h=>`<option>${E(h)}</option>`).join("")}</datalist>`
     +(load?`<div class="spin"></div>`:hd(t)+V[tab]())
-    +(pubT&&!load?foot():"")
+    +(showFoot?foot():pubT&&!load?`<div class="pg-bottom-pad" style="height:32px"></div>`:"")
     +(!pubT&&U&&!adm()?`<p class="n np" style="margin-top:16px">${ent()?"നിങ്ങൾക്ക് അനുമതിയുള്ള കാര്യങ്ങൾ മാത്രം ചേർക്കാം. തിരുത്തലും ഡിലീറ്റും Main Admin-ന് മാത്രം.":"നിങ്ങൾക്ക് കാണാൻ മാത്രം അനുമതിയുണ്ട് (കമ്മിറ്റി)."}</p>`:"");
 
   if(tab=="ids"&&U&&!adm()&&U.card&&$("#cvm"))drawCard($("#cvm"),U);
