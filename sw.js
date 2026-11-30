@@ -1,4 +1,4 @@
-const C="ssf-v24";
+const C="ssf-v25";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll([
   "./",
   "index.html",
