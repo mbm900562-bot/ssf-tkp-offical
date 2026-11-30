@@ -1,5 +1,28 @@
-const C="ssf-v23";
-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","manifest.json","icon-192.png","logo.png","logo-h.png","ssf-logo.png","ssf-tkp.png","hero.jpg","hero.mp4","samastha-centenary.jpg","leader1.jpg","leader2.jpg","leader3.jpg","g1.jpg","g2.jpg","g3.jpg"])).catch(()=>{}))});
+const C="ssf-v24";
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll([
+  "./",
+  "index.html",
+  "manifest.json",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable.png",
+  "apple-touch-icon.png",
+  "favicon-32.png",
+  "favicon-48.png",
+  "logo.png",
+  "logo-h.png",
+  "ssf-logo.png",
+  "ssf-tkp.png",
+  "hero.jpg",
+  "hero.mp4",
+  "samastha-centenary.jpg",
+  "leader1.jpg",
+  "leader2.jpg",
+  "leader3.jpg",
+  "g1.jpg",
+  "g2.jpg",
+  "g3.jpg"
+])).catch(()=>{}))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   const r=e.request;
