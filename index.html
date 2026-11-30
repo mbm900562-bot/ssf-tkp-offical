@@ -344,20 +344,37 @@ td.num,th.num{text-align:right}
   position:relative;border-radius:16px;overflow:hidden;min-height:360px;
   background:var(--forest);border:1px solid var(--border);
 }
-.hero-ed-r img.hero-bg{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.03)}
+.hero-ed-r img.hero-bg, .hero-ed-r video.hero-bg{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.03)}
 .hero-ed-r .hero-scrim{
   position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(10,54,38,.08) 0%,rgba(10,54,38,.82) 100%);
+  pointer-events:none;
 }
 .hero-crest{
   position:absolute;left:18px;right:18px;bottom:18px;
   background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
   border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;
   border:1px solid rgba(255,255,255,.6);
+  z-index:2;
 }
 .hero-crest img{width:40px;height:40px;object-fit:contain;flex:none}
 .hero-crest b{display:block;font-size:13.5px;color:var(--forest)}
 .hero-crest span{font-size:11.5px;color:var(--mut)}
+.hero-edit-badge{
+  position:absolute;top:12px;right:12px;z-index:5;
+  background:rgba(10,54,38,0.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#a7f3d0;border:1px solid rgba(167,243,208,0.4);
+  border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  transition:background .18s,transform .18s;
+}
+.hero-edit-badge:hover{
+  background:rgba(10,54,38,0.95);transform:translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ed-r video.hero-bg{display:none!important}
+  .hero-ed-r img.hero-bg{display:block!important}
+}
 
 /* ============ HERO MOTION VIDEO FULL-WIDTH BANNER ============ */
 .hero-vid-banner {
@@ -3284,60 +3301,48 @@ function heroBannerHtml(){
         const p = v.play();
         if(p && typeof p.catch === "function"){
           p.catch(()=>{
-            const fb = document.querySelector(".hero-vid-fallback");
-            if(fb) fb.classList.add("active");
+            const fb = document.querySelector(".hero-ed-r img.hero-bg");
+            if(fb) fb.style.display = "block";
+            v.style.display = "none";
           });
         }
       }
     }catch(e){}
   }, 60);
 
-  return`<section class="hero-vid-banner" id="heroBanner">
-    <div class="hero-vid-wrap">
+  return`<section class="hero-ed" id="heroBanner">
+    <div class="hero-ed-l">
+      <div>
+        <div class="hero-badge"><i></i>${E(q.kicker||"SSF KERALA · THODUKUTHPARAMBA UNIT")}</div>
+        <h2 style="margin-top:14px">${E(q.hero||"Together for a Better Community")}</h2>
+        <p class="lead">${E(q.tag||"Unity • Service • Progress")}</p>
+        <div class="hero-welcome">
+          <b>എസ്.എസ്.എഫ് തൊടുകുത്തുപറമ്പ യൂണിറ്റ്</b><br>
+          വിദ്യാർത്ഥി യുവജന പ്രസ്ഥാനത്തിന്റെ ഔദ്യോഗിക ഡിജിറ്റൽ പോർട്ടലിലേക്ക് സ്വാഗതം. വിദ്യാഭ്യാസം, സേവനം, പുരോഗതി എന്നിവ മുൻനിർത്തി പ്രവർത്തിക്കുന്ന സമൂഹ കൂട്ടായ്മ.
+          <div style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.5">Welcome to the official digital portal of SSF Thodukuthparamba Unit — empowering students and youth with knowledge, moral values, and community service.</div>
+        </div>
+      </div>
+      <div class="hero-identity" style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)">
+        <img src="ssf-tkp.png" alt="SSF TKP" style="height:44px;width:auto;flex:none">
+        <div>
+          <b style="display:block;font-size:14px;color:var(--forest)">${E(q.name||"SSF THODUKUTHPARAMBA UNIT")}</b>
+          <span style="font-size:12px;color:var(--mut)">${E(q.loc||"Thodukuthparamba, Malappuram")} • Kerala</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-ed-r">
       ${!videoOff ? `
-      <video id="heroMotionVideo" class="hero-vid-elem" autoplay muted loop playsinline preload="metadata" poster="${E(posterUrl)}">
+      <video id="heroMotionVideo" class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="${E(posterUrl)}" onerror="this.style.display='none';var fb=this.nextElementSibling;if(fb&&fb.tagName==='IMG')fb.style.display='block';">
         <source src="${E(videoUrl)}" type="video/mp4">
       </video>
       ` : ''}
-      <div class="hero-vid-fallback ${videoOff ? 'active' : ''}" style="background-image:url('${E(posterUrl)}')"></div>
-      <div class="hero-vid-overlay"></div>
-    </div>
-
-    <div class="hero-vid-content">
-      <div class="hero-badge"><i></i>${E(q.kicker||"SSF KERALA · THODUKUTHPARAMBA UNIT")}</div>
-      <h1 class="hero-vid-title">${E(q.hero||"Together for a Better Community")}</h1>
-      <p class="hero-vid-subtitle">${E(q.tag||"Unity • Service • Progress")}</p>
-      
-      <div class="hero-vid-desc">
-        <div class="hero-vid-desc-ml">
-          <b>എസ്.എസ്.എഫ് തൊടുകുത്തുപറമ്പ യൂണിറ്റ്</b><br>
-          വിദ്യാർത്ഥി യുവജന പ്രസ്ഥാനത്തിന്റെ ഔദ്യോഗിക ഡിജിറ്റൽ പോർട്ടലിലേക്ക് സ്വാഗതം. വിദ്യാഭ്യാസം, സേവനം, പുരോഗതി എന്നിവ മുൻനിർത്തി പ്രവർത്തിക്കുന്ന സമൂഹ കൂട്ടായ്മ.
-        </div>
-        <div class="hero-vid-desc-en">
-          Welcome to the official digital portal of SSF Thodukuthparamba Unit — empowering students and youth with knowledge, moral values, and community service.
-        </div>
+      <img class="hero-bg" src="${E(posterUrl)}" alt="SSF Thodukuthparamba Unit" style="display:${videoOff?'block':'none'}">
+      <div class="hero-scrim"></div>
+      <div class="hero-crest">
+        <img src="ssf-logo.png" alt="SSF">
+        <div><b>${E(q.name||"SSF TKP")}</b><span>${E(q.sub||"Organization Digital Management System")}</span></div>
       </div>
-
-      <div class="hero-vid-actions">
-        <button class="p hero-btn-main" onclick="go('about')">${ic("info")}ഞങ്ങളെക്കുറിച്ച് (About Us)</button>
-        <button class="hero-btn-ghost" onclick="go('updates')">${ic("newspaper")}വാർത്തകൾ (Latest Updates)</button>
-        <button class="hero-btn-ghost" onclick="go('ups')">${ic("cal")}പരിപാടികൾ (Programs)</button>
-        ${adm() ? `<button class="hero-btn-adm" onclick="openHeroMediaModal()" title="ഹീറോ വീഡിയോ മാറ്റുക">${ic("layout")}വീഡിയോ മാറ്റുക (Admin)</button>` : ''}
-      </div>
-
-      <div class="hero-vid-identity">
-        <div class="hero-id-crest">
-          <img src="ssf-tkp.png" alt="SSF TKP Logo" class="hero-id-logo">
-          <div class="hero-id-text">
-            <b>${E(q.name||"SSF THODUKUTHPARAMBA UNIT")}</b>
-            <span>${E(q.loc||"Thodukuthparamba, Malappuram")} • Kerala</span>
-          </div>
-        </div>
-        <div class="hero-vid-indicator" title="Motion Video Banner Active">
-          <span class="vid-pulse"></span>
-          <span class="vid-txt">${videoOff ? 'STATIC POSTER' : 'MOTION ANIMATION'}</span>
-        </div>
-      </div>
+      ${adm() ? `<button class="hero-edit-badge" onclick="openHeroMediaModal()" title="ഹീറോ വീഡിയോ മാറ്റുക">${ic("layout")}വീഡിയോ മാറ്റുക</button>` : ''}
     </div>
   </section>`;
 }
