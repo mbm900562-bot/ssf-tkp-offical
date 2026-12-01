@@ -1,7 +1,9 @@
-const C="ssf-v25";
+const C="ssf-v26";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll([
   "./",
   "index.html",
+  "css/downloads.css",
+  "js/downloads.js",
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
@@ -27,6 +29,10 @@ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 self.addEventListener("fetch",e=>{
   const r=e.request;
   if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
+  if(r.url.includes("/api/downloads")||r.url.toLowerCase().endsWith(".pdf")){
+    e.respondWith(fetch(r));
+    return;
+  }
   if(r.headers.has("range")||r.url.endsWith(".mp4")){
     e.respondWith(fetch(r).catch(()=>caches.match(r)));
     return;

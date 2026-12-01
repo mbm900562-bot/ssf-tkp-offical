@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SSF TKP OFFICIAL — Downloads Module Sandbox Preview</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/downloads.css">
+  <style>
+    :root {
+      --forest:#0A3626;
+      --forest-2:#0E4A34;
+      --g:#0B4D35;
+      --em:#157F54;
+      --em-soft:#E8F3ED;
+      --bg:#F7F6F2;
+      --surface:#FFFFFF;
+      --surface-2:#F1EFE9;
+      --ink:#141C18;
+      --ink-2:#2E3A33;
+      --mut:#5D6862;
+      --border:#E3E5DF;
+      --border-2:#CFD4CB;
+      --r:#B83227;
+      --r-soft:#FBECEB;
+      --amber:#9E6B13;
+      --amber-soft:#FBF3E2;
+      --blue:#1B5A87;
+      --blue-soft:#E9F2F9;
+      --rad:14px;
+      --rad-sm:10px;
+      --sh:0 1px 2px rgba(20,28,24,.03),0 6px 20px rgba(20,28,24,.04);
+      --sh-md:0 10px 32px rgba(10,54,38,.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 "Plus Jakarta Sans","Noto Sans Malayalam",system-ui,-apple-system,sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .pv-hdr {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: 64px;
+      padding: 8px 16px;
+      background: rgba(247,246,242,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pv-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pv-brand img {
+      height: 34px;
+      width: auto;
+      flex: none;
+    }
+    .pv-brand b {
+      display: block;
+      font-size: 14.5px;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+    .pv-brand small {
+      display: block;
+      font-size: 11px;
+      color: var(--mut);
+    }
+    .pv-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .pv-nav-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--forest);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .pv-nav-pill.hidden-nav {
+      background: var(--surface-2);
+      color: var(--mut);
+      text-decoration: line-through;
+    }
+    .pv-main {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      overflow-x: hidden;
+    }
+    #dlToastHost {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .dl-toast {
+      background: var(--forest);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--sh-md);
+    }
+    .dl-toast.err {
+      background: var(--r);
+    }
+    .pv-foot {
+      margin-top: 28px;
+      background: var(--forest);
+      color: rgba(255,255,255,0.84);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-hdr">
+    <div class="pv-brand">
+      <img src="ssf-tkp.png" alt="SSF TKP">
+      <div>
+        <b>SSF TKP</b>
+        <small>Thodukuthparamba Unit · Isolated Module Preview</small>
+      </div>
+    </div>
+    <div class="pv-nav" id="pvNavStatus">
+      <span class="pv-nav-pill">Downloads Menu Visible</span>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <div id="downloadsRoot"></div>
+  </main>
+
+  <footer class="pv-foot">
+    SSF THODUKUTHPARAMBA UNIT · Downloads Module Isolated Sandbox (Mock Data Only — Live App Untouched)
+  </footer>
+
+  <div id="dlToastHost" role="status" aria-live="polite"></div>
+
+  <script src="js/downloads.js"></script>
+  <script>
+    (function () {
+      function updateNavIndicator(st) {
+        var u = st.users[st.activeRoleKey];
+        var allowed = !!(u && (u.isMainAdmin || (u.perms && (u.perms.downloads || u.perms.downloads_manage))));
+        var el = document.getElementById("pvNavStatus");
+        if (el) {
+          el.innerHTML = allowed
+            ? '<span class="pv-nav-pill">Sidebar/Nav: Downloads Visible</span>'
+            : '<span class="pv-nav-pill hidden-nav">Sidebar/Nav: Downloads Hidden</span>';
+        }
+      }
+      SSFDownloads.init({
+        containerId: "downloadsRoot",
+        sandboxMode: true,
+        lang: "en",
+        onRender: updateNavIndicator
+      });
+
+      var params = new URLSearchParams(location.search);
+      var reqRole = params.get("role");
+      if (reqRole && SSFDownloads.getState().users.hasOwnProperty(reqRole)) {
+        SSFDownloads.setRole(reqRole);
+      }
+      if (params.get("revoke") === "1") {
+        SSFDownloads.toggleBearerPermission(false);
+      }
+      if (params.get("directUrl")) {
+        SSFDownloads.testDirectUrl(params.get("directUrl"));
+      }
+      if (params.get("preview")) {
+        SSFDownloads.openPreview(params.get("preview"));
+      }
+      if (params.get("overflowCheck") === "1") {
+        var vw = document.documentElement.clientWidth;
+        var off = [];
+        document.querySelectorAll("*").forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.right > vw + 1) {
+            off.push({ tag: el.tagName, cls: el.className, right: Math.round(r.right), vw: vw, w: Math.round(r.width) });
+          }
+        });
+        var pre2 = document.createElement("pre");
+        pre2.id = "dlOverflow";
+        pre2.textContent = JSON.stringify({ vw: vw, scrollW: document.documentElement.scrollWidth, off: off.slice(0, 15) }, null, 2);
+        document.body.appendChild(pre2);
+      }
+      if (params.get("autotest") === "1") {
+        var results = [];
+        function assertTest(name, cond, detail) {
+          results.push({ name: name, pass: !!cond, detail: detail || "" });
+        }
+        try {
+          // Test 1: Main Admin upload, category/folder/search/preview/publish
+          SSFDownloads.setRole("main_admin");
+          var root = document.getElementById("downloadsRoot");
+          var initialCount = SSFDownloads.getState().docs.length;
+          SSFDownloads.openUploadModal();
+          var f = document.getElementById("dlDocForm");
+          f.title.value = "Automated Test Circular 2026";
+          f.description.value = "Sandbox upload verification PDF.";
+          SSFDownloads.submitDocForm(f);
+          var afterUpload = SSFDownloads.getState().docs.length;
+          SSFDownloads.openPreview(SSFDownloads.getState().docs[0].id);
+          var iframeEl = document.querySelector(".dl-pdf-frame");
+          var previewOk = !!(iframeEl && iframeEl.getAttribute("src") && iframeEl.getAttribute("src").indexOf("blob:") === 0);
+          SSFDownloads.closeModal();
+          SSFDownloads.setSearch("Sahithyolsav");
+          var searchCards = document.querySelectorAll(".dl-card").length;
+          SSFDownloads.setSearch("");
+          SSFDownloads.addCategory("Audit Briefs");
+          var hasNewCat = SSFDownloads.getState().categories.indexOf("Audit Briefs") >= 0;
+          assertTest("1. Main Admin upload, category, search & PDF preview", afterUpload === initialCount + 1 && previewOk && searchCards === 1 && hasNewCat, "docs=" + initialCount + "->" + afterUpload + ", blobPreview=" + previewOk + ", searchHits=" + searchCards);
+
+          // Test 2: Authorized Committee Office Bearer view & download
+          SSFDownloads.setRole("authorized_bearer");
+          var hasUploadBtn = !!document.querySelector(".dl-hero-acts button");
+          var draftVisible = document.body.innerText.indexOf("Meeting #14 Agenda") >= 0;
+          var pubVisible = document.body.innerText.indexOf("Annual Circular 2026") >= 0;
+          SSFDownloads.testDirectUrl("DL-101");
+          var bearerDirect200 = document.body.innerText.indexOf("HTTP 200") >= 0;
+          SSFDownloads.testDirectUrl("DL-103");
+          var bearerDraft403 = document.body.innerText.indexOf("HTTP 403") >= 0;
+          assertTest("2. Authorized Office Bearer view/download & draft isolation", !hasUploadBtn && !draftVisible && pubVisible && bearerDirect200 && bearerDraft403, "noAdminBtns=" + (!hasUploadBtn) + ", draftHidden=" + (!draftVisible) + ", DL-101=200, DL-103=403");
+
+          // Test 3: Unauthorized Committee Member blocked
+          SSFDownloads.setRole("unauthorized_member");
+          var memLocked = document.body.innerText.indexOf("Restricted Private Area") >= 0;
+          var memNoCards = document.querySelectorAll(".dl-card").length === 0;
+          var memNavHidden = document.getElementById("pvNavStatus").innerText.indexOf("Hidden") >= 0;
+          assertTest("3. Unauthorized Member blocked", memLocked && memNoCards && memNavHidden, "lockedView=" + memLocked + ", cards=0, navHidden=" + memNavHidden);
+
+          // Test 4: Public Visitor blocked
+          SSFDownloads.setRole("public_visitor");
+          var pubLocked = document.body.innerText.indexOf("Restricted Private Area") >= 0;
+          var pubNoCards = document.querySelectorAll(".dl-card").length === 0;
+          SSFDownloads.testDirectUrl("DL-101");
+          var pubBlocked401 = document.body.innerText.indexOf("HTTP 401") >= 0;
+          assertTest("4. Public Visitor blocked", pubLocked && pubNoCards && pubBlocked401, "lockedView=" + pubLocked + ", cards=0, DL-101=401");
+
+          // Test 5: Immediate permission revocation
+          SSFDownloads.setRole("authorized_bearer");
+          var beforeRevokeCards = document.querySelectorAll(".dl-card").length;
+          SSFDownloads.toggleBearerPermission(false);
+          var afterRevokeLocked = document.body.innerText.indexOf("Restricted Private Area") >= 0;
+          var afterRevokeCards = document.querySelectorAll(".dl-card").length;
+          SSFDownloads.testDirectUrl("DL-101");
+          var revokedBlocked403 = document.body.innerText.indexOf("HTTP 403") >= 0;
+          SSFDownloads.toggleBearerPermission(true);
+          assertTest("5. Revoked user loses access immediately", beforeRevokeCards > 0 && afterRevokeLocked && afterRevokeCards === 0 && revokedBlocked403, "before=" + beforeRevokeCards + ", afterRevoke=0 & HTTP 403");
+
+          // Test 6: Direct file URL protection across roles verified above
+          assertTest("6. Direct file URL access protected", bearerDraft403 && pubBlocked401 && revokedBlocked403, "Public=401, Draft=403, Revoked=403");
+        } catch (err) {
+          assertTest("Runtime Exception", false, String(err));
+        }
+        var pre = document.createElement("pre");
+        pre.id = "dlAutoTestReport";
+        pre.textContent = JSON.stringify(results, null, 2);
+        document.body.appendChild(pre);
+      }
+    })();
+  </script>
+</body>
+</html>
