@@ -1,8 +1,9 @@
-const C="ssf-v26";
+const C="ssf-v27";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll([
   "./",
   "index.html",
   "css/downloads.css",
+  "css/admin-dashboard.css",
   "js/downloads.js",
   "manifest.json",
   "icon-192.png",
